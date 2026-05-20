@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sự Trỗi Dậy của Trung Quốc trong Kỷ Nguyên AI – XLeader Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C22620;--red-dark:#8B1A16;--red-light:#FCEBEB;
+  --gold:#D4AF37;--gold-dark:#B8941F;--gold-light:#FFFDF0;--gold-bg:#FAF3E0;
+  --dark:#1a1a1a;--text:#2a2a2a;--text2:#444;--text3:#5f5f5f;
+  --light:#f8f7f4;--white:#fff;--border:#e0dbd3;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'Inter',sans-serif;color:var(--text)}
+
+.deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:60px 80px;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.slide.active{opacity:1;pointer-events:auto}
+.slide-inner{width:100%;height:100%;max-width:1280px;max-height:720px;margin:auto;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+
+/* BACKGROUNDS — White-based palette */
+.bg-white{background:#fff;color:var(--text)}
+.bg-light{background:var(--light);color:var(--text)}
+.bg-cream{background:var(--gold-light);color:var(--text)}
+.bg-red-light{background:var(--red-light);color:var(--text)}
+.bg-red{background:var(--red);color:#fff}
+.bg-red-dark{background:var(--red-dark);color:#fff}
+.bg-gold-light{background:var(--gold-bg);color:var(--text)}
+
+/* TYPOGRAPHY — Oswald headings, RED primary */
+.slide h1{font-family:'Oswald',sans-serif;font-size:48px;font-weight:700;line-height:1.15;margin-bottom:16px;letter-spacing:.5px;color:var(--red)}
+.slide h2{font-family:'Oswald',sans-serif;font-size:38px;font-weight:600;line-height:1.2;margin-bottom:14px;letter-spacing:.3px;color:var(--red)}
+.slide h3{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;line-height:1.3;margin-bottom:10px;letter-spacing:.2px;color:var(--red-dark)}
+.slide h4{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;letter-spacing:.2px;color:var(--red)}
+.slide p{font-size:20px;line-height:1.6;color:var(--text2)}
+.slide .subtitle{font-size:22px;font-weight:400;color:var(--text3);margin-bottom:24px}
+.slide .stat{font-family:'Oswald',sans-serif;font-size:64px;font-weight:700;line-height:1;letter-spacing:-1px;color:var(--red)}
+.slide .stat-label{font-size:18px;font-weight:500;color:var(--text3);margin-top:8px}
+.slide .highlight{color:var(--red);font-weight:700}
+.slide .highlight-red{color:var(--red)}
+.slide .highlight-green{color:#16a34a}
+.slide .highlight-gold{color:var(--gold-dark)}
+.slide .highlight-blue{color:#2563eb}
+
+/* Override text colors for red/dark bg slides */
+.bg-red .slide h1,.bg-red .slide h2,.bg-red .slide h3,.bg-red .slide h4{color:#fff}
+.bg-red .slide p,.bg-red .slide li{color:rgba(255,255,255,.9)}
+.bg-red .slide .stat{color:var(--gold)}
+.bg-red .slide .highlight{color:var(--gold);font-weight:700}
+.bg-red-dark .slide h1,.bg-red-dark .slide h2,.bg-red-dark .slide h3,.bg-red-dark .slide h4{color:#fff}
+.bg-red-dark .slide p,.bg-red-dark .slide li{color:rgba(255,255,255,.9)}
+.bg-red-dark .slide .stat{color:var(--gold)}
+.bg-red-dark .slide .highlight{color:var(--gold);font-weight:700}
+
+/* SECTION NUMBER — red square */
+.section-num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:4px;background:var(--red);font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;margin-bottom:16px;color:#fff}
+
+/* LISTS */
+.slide ul{list-style:none;padding:0;margin:12px 0}
+.slide ul li{font-size:20px;line-height:1.5;padding:8px 0 8px 32px;position:relative;color:var(--text2)}
+.slide ul li::before{content:'';position:absolute;left:8px;top:16px;width:8px;height:2px;background:var(--red)}
+.slide ul.numbered li{counter-increment:item;padding-left:40px}
+.slide ul.numbered li::before{content:counter(item);background:var(--red);color:#fff;width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;position:absolute;left:0;top:10px}
+.slide ul.numbered{counter-reset:item}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:20px 0}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:20px 0}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;margin:20px 0}
+
+/* CARDS — light backgrounds */
+.card{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:24px}
+.card h4{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--red)}
+.card p{font-size:15px;line-height:1.5;color:var(--text2)}
+.card-stat{text-align:center;padding:28px 20px}
+.card-stat .stat{font-size:48px;margin-bottom:4px}
+
+/* TABLE */
+.slide table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+.slide table th{text-align:left;padding:12px 16px;background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.5px}
+.slide table td{padding:10px 16px;border-bottom:1px solid var(--border);font-size:15px;color:var(--text2)}
+.slide table tr:nth-child(even) td{background:var(--light)}
+.slide table tr:hover td{background:var(--red-light)}
+
+/* VS COMPARISON */
+.vs-container{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:start;margin:20px 0}
+.vs-divider{display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:var(--gold-dark);padding-top:40px}
+.vs-side{background:var(--light);border-radius:4px;padding:28px;border:1px solid var(--border)}
+.vs-side h4{font-family:'Oswald',sans-serif;font-size:22px;font-weight:600;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--red)}
+
+/* FLOW */
+.flow{display:flex;align-items:center;gap:12px;margin:20px 0;flex-wrap:wrap}
+.flow-item{background:var(--red-light);border:1px solid rgba(194,38,32,.2);border-radius:4px;padding:14px 22px;font-size:16px;font-weight:600;text-align:center;color:var(--red-dark)}
+.flow-arrow{font-family:'Oswald',sans-serif;font-size:24px;color:var(--gold-dark);font-weight:700}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:40px;margin:16px 0}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--red)}
+.timeline-item{position:relative;margin-bottom:20px}
+.timeline-item::before{content:'';position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:2px;background:var(--red);border:2px solid var(--gold)}
+.timeline-item .year{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;color:var(--red);margin-bottom:2px;letter-spacing:1px}
+.timeline-item .desc{font-size:17px;line-height:1.4;color:var(--text2)}
+
+/* BRAND BAR */
+.brand-bar{position:absolute;top:24px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.brand-logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text3);letter-spacing:2px}
+.brand-logo .logo-mark{width:28px;height:28px;background:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:0}
+.brand-logo .logo-text{font-family:'Oswald',sans-serif;color:var(--red)}
+.slide-number{font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;color:var(--text3);letter-spacing:1px;text-transform:uppercase}
+
+/* Override brand bar for red bg */
+.bg-red .brand-logo .logo-text,.bg-red-dark .brand-logo .logo-text{color:rgba(255,255,255,.6)}
+.bg-red .slide-number,.bg-red-dark .slide-number{color:rgba(255,255,255,.4)}
+.bg-red .brand-logo,.bg-red-dark .brand-logo{color:rgba(255,255,255,.5)}
+
+/* PROGRESS */
+.progress{position:fixed;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s ease;z-index:100}
+
+/* CONTROLS */
+.controls{position:fixed;bottom:20px;right:24px;display:flex;gap:8px;z-index:100;opacity:0;transition:opacity .3s}
+.deck:hover .controls{opacity:1}
+.controls button{width:40px;height:40px;border-radius:4px;border:1px solid var(--border);background:var(--white);color:var(--red);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;font-family:'Oswald',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.controls button:hover{background:var(--red);color:#fff}
+.counter{position:fixed;bottom:24px;left:24px;font-family:'Oswald',sans-serif;font-size:13px;color:var(--text3);z-index:100;font-weight:500;letter-spacing:1px}
+
+/* QUOTE */
+.quote{border-left:4px solid var(--red);padding:16px 24px;margin:16px 0;background:var(--red-light);border-radius:0 4px 4px 0;font-size:20px;font-style:italic;line-height:1.5;font-family:'Instrument Serif',serif;color:var(--text)}
+.quote-author{font-family:'Inter',sans-serif;font-size:15px;font-style:normal;font-weight:600;margin-top:8px;color:var(--red)}
+
+/* DIVIDER */
+.divider{width:60px;height:3px;background:var(--red);border-radius:0;margin:16px 0}
+
+/* TAG */
+.tag{display:inline-block;padding:4px 14px;border-radius:3px;font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;margin-right:8px;margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.tag-red{background:var(--red-light);color:var(--red);border:1px solid rgba(194,38,32,.2)}
+.tag-gold{background:var(--gold-light);color:var(--gold-dark);border:1px solid rgba(212,175,55,.3)}
+.tag-blue{background:#eff6ff;color:#2563eb;border:1px solid rgba(37,99,235,.2)}
+.tag-green{background:#f0fdf4;color:#16a34a;border:1px solid rgba(22,163,74,.2)}
+
+/* ANIMATION */
+.slide.active .slide-inner>*{animation:fadeUp .6s ease both}
+.slide.active .slide-inner>*:nth-child(1){animation-delay:.05s}
+.slide.active .slide-inner>*:nth-child(2){animation-delay:.15s}
+.slide.active .slide-inner>*:nth-child(3){animation-delay:.25s}
+.slide.active .slide-inner>*:nth-child(4){animation-delay:.35s}
+.slide.active .slide-inner>*:nth-child(5){animation-delay:.45s}
+.slide.active .slide-inner>*:nth-child(6){animation-delay:.5s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="controls">
+  <button onclick="prev()" title="Previous">&#8249;</button>
+  <button onclick="next()" title="Next">&#8250;</button>
+  <button onclick="toggleFS()" title="Fullscreen (F)" style="font-size:14px">&#9974;</button>
+</div>
+
+<!-- S1: TITLE -->
+<div class="slide bg-white active" data-n="1">
+<div class="slide-inner" style="text-align:center;justify-content:center;align-items:center">
+  <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:28px">
+    <div style="width:44px;height:44px;background:var(--red);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-size:16px;font-weight:700;color:var(--gold)">AI</div>
+    <div style="text-align:left"><div style="font-family:Oswald,sans-serif;font-size:14px;font-weight:600;letter-spacing:3px;color:var(--red)">XLEADER ACADEMY</div><div style="font-family:Oswald,sans-serif;font-size:11px;letter-spacing:2px;color:var(--text3)">AIVN SUMMIT #01</div></div>
+  </div>
+  <h1 style="font-size:52px;max-width:900px;text-transform:uppercase;letter-spacing:1px">Sự Trỗi Dậy của Trung Quốc<br>trong Kỷ Nguyên AI</h1>
+  <div class="divider" style="margin:20px auto"></div>
+  <p style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--text3);margin-bottom:32px;font-style:italic">Từ Khoảnh khắc Sputnik đến Siêu cường AI Mã nguồn mở</p>
+  <div style="font-size:15px;color:var(--text3)">Chuẩn bị: <strong style="color:var(--red)">Quang Nguyễn</strong></div>
+  <div style="font-size:12px;color:var(--text3);margin-top:8px;font-family:Oswald,sans-serif;letter-spacing:2px;opacity:.5">MÔ HÌNH TĂNG TRƯỞNG MỚI TRONG KỶ NGUYÊN AI</div>
+</div></div>
+
+<!-- S2 -->
+<div class="slide bg-white" data-n="2">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">I &middot; Khoảnh khắc Sputnik</div></div>
+<div class="slide-inner">
+  <div class="section-num">I</div>
+  <h2>AlphaGo vs Kha Khiết <span style="font-weight:400;font-size:24px;color:var(--text3)">(5/2017)</span></h2>
+  <div class="divider"></div>
+  <div class="grid-2" style="margin-top:24px">
+    <div><ul>
+      <li><span class="highlight">280 triệu</span> người Trung Quốc xem trực tiếp</li>
+      <li>Kha Khiết (&#26607;&#27905;) &mdash; kỳ thủ cờ vây số 1 thế giới, 19 tuổi</li>
+      <li>Thua 3-0 trước AlphaGo của Google DeepMind</li>
+      <li>Cú sốc tâm lý: "AI có thể đánh bại con người ở lĩnh vực Trung Quốc tự hào nhất"</li>
+    </ul></div>
+    <div class="card card-stat" style="display:flex;flex-direction:column;justify-content:center;align-items:center;border-top:3px solid var(--red)">
+      <div class="stat" style="color:var(--red)">3 &ndash; 0</div>
+      <div class="stat-label">AlphaGo thắng tuyệt đối</div>
+      <div style="margin-top:16px;font-size:15px;color:var(--text3)">Wuzhen, Trung Quốc &middot; Tháng 5/2017</div>
+    </div>
+  </div>
+</div></div>
+
+<!-- S3 -->
+<div class="slide bg-light" data-n="3">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">I &middot; Khoảnh khắc Sputnik</div></div>
+<div class="slide-inner">
+  <h2>"Khoảnh khắc Sputnik" của Trung Quốc</h2>
+  <div class="divider"></div>
+  <p style="margin-bottom:24px">Như Liên Xô phóng Sputnik năm 1957 thức tỉnh nước Mỹ,<br>AlphaGo thức tỉnh cả một quốc gia Trung Quốc về AI.</p>
+  <div class="grid-3">
+    <div class="card" style="text-align:center;border-top:3px solid var(--red)"><h4 style="color:var(--red)">Chính phủ</h4><p>Ban hành chiến lược AI quốc gia trong vòng 2 tháng sau sự kiện</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Doanh nghiệp</h4><p>BAT đổ hàng tỷ USD vào R&D trí tuệ nhân tạo</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid #2563eb"><h4 style="color:#2563eb">Xã hội</h4><p>AI trở thành ngành học hot nhất; phụ huynh cho con học lập trình từ tiểu học</p></div>
+  </div>
+</div></div>
+
+<!-- S4 -->
+<div class="slide bg-white" data-n="4">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">I &middot; Khoảnh khắc Sputnik</div></div>
+<div class="slide-inner">
+  <h2>Kế hoạch Phát triển AI Thế hệ Mới</h2>
+  <p class="subtitle" style="font-family:'Instrument Serif',serif;font-style:italic">&#26032;&#19968;&#20195;&#20154;&#24037;&#26234;&#33021;&#21457;&#23637;&#35268;&#21010; &middot; Tháng 7/2017</p>
+  <div class="divider"></div>
+  <div class="timeline" style="margin-top:20px">
+    <div class="timeline-item"><div class="year">2020</div><div class="desc">Bắt kịp trình độ AI thế giới, quy mô ngành đạt 150 tỷ NDT</div></div>
+    <div class="timeline-item"><div class="year">2025</div><div class="desc">Đột phá lớn trong AI cơ bản, quy mô ngành đạt 400 tỷ NDT</div></div>
+    <div class="timeline-item"><div class="year">2030</div><div class="desc"><strong class="highlight">Dẫn đầu thế giới</strong> về AI, trở thành trung tâm đổi mới toàn cầu</div></div>
+  </div>
+  <div class="card" style="margin-top:20px;background:var(--red-light);border-color:rgba(194,38,32,.15)"><p style="font-size:16px">Ngân sách: Hàng trăm tỷ NDT từ trung ương + địa phương &middot; Mỗi tỉnh thành đều phải có kế hoạch AI riêng</p></div>
+</div></div>
+
+<!-- S5 -->
+<div class="slide bg-light" data-n="5">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">II &middot; Nền tảng</div></div>
+<div class="slide-inner">
+  <div class="section-num">II</div>
+  <h2>4 Làn sóng AI <span style="font-weight:400;font-size:20px;color:var(--text3)">(Kai-Fu Lee)</span></h2>
+  <div class="divider"></div>
+  <div class="grid-4" style="margin-top:20px">
+    <div class="card" style="border-top:3px solid var(--red)"><div class="tag tag-red">Làn sóng 1</div><h4 style="margin-top:8px;color:var(--red)">Internet AI</h4><p>Đề xuất nội dung, quảng cáo, tìm kiếm</p><div style="margin-top:12px;font-size:13px;color:#16a34a;font-weight:600">TQ Mạnh</div></div>
+    <div class="card" style="border-top:3px solid #2563eb"><div class="tag tag-blue">Làn sóng 2</div><h4 style="margin-top:8px;color:#2563eb">Business AI</h4><p>Tài chính, bảo hiểm, tối ưu quy trình</p><div style="margin-top:12px;font-size:13px;color:var(--gold-dark);font-weight:600">Mỹ Dẫn đầu</div></div>
+    <div class="card" style="border-top:3px solid #16a34a"><div class="tag tag-green">Làn sóng 3</div><h4 style="margin-top:8px;color:#16a34a">Perception AI</h4><p>Nhận diện khuôn mặt, giọng nói, IoT</p><div style="margin-top:12px;font-size:13px;color:#16a34a;font-weight:600">TQ Mạnh</div></div>
+    <div class="card" style="border-top:3px solid var(--gold-dark)"><div class="tag tag-gold">Làn sóng 4</div><h4 style="margin-top:8px;color:var(--gold-dark)">Autonomous AI</h4><p>Xe tự lái, robot, drone, nhà máy thông minh</p><div style="margin-top:12px;font-size:13px;color:var(--text3);font-weight:600">Đang cạnh tranh</div></div>
+  </div>
+</div></div>
+
+<!-- S6 -->
+<div class="slide bg-white" data-n="6">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">II &middot; Nền tảng</div></div>
+<div class="slide-inner">
+  <h2>Kỷ nguyên Thực thi vs Kỷ nguyên Khám phá</h2><div class="divider"></div>
+  <div class="vs-container">
+    <div class="vs-side"><h4 style="color:#2563eb">Kỷ nguyên Khám phá</h4><ul><li>Đột phá thuật toán gốc</li><li>Nghiên cứu hàn lâm</li><li>Bài báo khoa học</li><li>Mỹ, Canada, Anh dẫn đầu</li></ul></div>
+    <div class="vs-divider">&rarr;</div>
+    <div class="vs-side" style="border-color:rgba(194,38,32,.2)"><h4 style="color:var(--red)">Kỷ nguyên Thực thi</h4><ul><li>Triển khai ứng dụng đại trà</li><li>Dữ liệu + Kỹ sư + Tốc độ</li><li>Sản phẩm thực tế</li><li><strong class="highlight">Trung Quốc chiếm ưu thế</strong></li></ul></div>
+  </div>
+  <div class="quote">Deep learning là "điện năng" của AI &mdash; không cần phát minh ra điện, chỉ cần biết dùng điện giỏi nhất.<div class="quote-author">&mdash; Kai-Fu Lee, AI Superpowers</div></div>
+</div></div>
+
+<!-- S7 -->
+<div class="slide bg-light" data-n="7">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">II &middot; Nền tảng</div></div>
+<div class="slide-inner">
+  <h2>Lợi thế dữ liệu khổng lồ</h2><div class="divider"></div>
+  <div class="grid-3" style="margin-top:20px">
+    <div class="card card-stat" style="border-top:3px solid var(--red)"><div class="stat" style="color:var(--gold-dark)">1,4 tỷ</div><div class="stat-label">Dân số trực tuyến</div></div>
+    <div class="card card-stat" style="border-top:3px solid var(--gold-dark)"><div class="stat" style="color:#16a34a">900 tr</div><div class="stat-label">Người dùng thanh toán di động</div></div>
+    <div class="card card-stat" style="border-top:3px solid var(--red)"><div class="stat" style="color:var(--red)">50x</div><div class="stat-label">Giao dịch mobile so với Mỹ</div></div>
+  </div>
+  <p style="margin-top:20px;font-size:18px">WeChat, Alipay, Meituan, Douyin tạo ra <span class="highlight">nguồn dữ liệu hành vi người dùng lớn nhất thế giới</span> &mdash; nhiên liệu không thể thay thế cho huấn luyện AI.</p>
+</div></div>
+
+<!-- S8 -->
+<div class="slide bg-white" data-n="8">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">II &middot; Nền tảng</div></div>
+<div class="slide-inner">
+  <h2>Hệ sinh thái BAT bao phủ toàn diện</h2><div class="divider"></div>
+  <div class="grid-3" style="margin-top:20px">
+    <div class="card" style="border-top:3px solid #2563eb"><h4 style="color:#2563eb;font-size:22px">Baidu</h4><p style="font-size:14px;color:var(--text3);margin-bottom:12px">Tìm kiếm & AI</p><ul><li style="font-size:15px">ERNIE &mdash; mô hình ngôn ngữ lớn</li><li style="font-size:15px">Apollo &mdash; xe tự lái</li><li style="font-size:15px">Baidu Cloud + PaddlePaddle</li></ul></div>
+    <div class="card" style="border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark);font-size:22px">Alibaba</h4><p style="font-size:14px;color:var(--text3);margin-bottom:12px">Thương mại & Cloud</p><ul><li style="font-size:15px">Qwen &mdash; mô hình mở #1 thế giới</li><li style="font-size:15px">Alibaba Cloud &mdash; hạ tầng AI</li><li style="font-size:15px">$53 tỷ đầu tư AI (3 năm)</li></ul></div>
+    <div class="card" style="border-top:3px solid #16a34a"><h4 style="color:#16a34a;font-size:22px">Tencent</h4><p style="font-size:14px;color:var(--text3);margin-bottom:12px">Mạng xã hội & Game</p><ul><li style="font-size:15px">Hunyuan &mdash; đa phương thức</li><li style="font-size:15px">WeChat AI tích hợp</li><li style="font-size:15px">Gaming AI + đầu tư startup</li></ul></div>
+  </div>
+</div></div>
+
+<!-- S9 -->
+<div class="slide bg-light" data-n="9">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">II &middot; Nền tảng</div></div>
+<div class="slide-inner">
+  <h2>Giáo dục & Nhân tài</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <ul><li>Điểm <span class="highlight">PISA cao nhất thế giới</span> (toán, khoa học, đọc hiểu)</li><li>Vượt Mỹ về số bài nghiên cứu khoa học từ 2018</li><li>Hàng năm đào tạo <span class="highlight">~4,7 triệu</span> kỹ sư STEM</li><li>Hút nhân tài từ Silicon Valley về nước: chương trình "Ngàn Nhân Tài"</li><li>47% nghiên cứu sinh AI tại Mỹ là người Trung Quốc</li></ul>
+    <div class="card" style="background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">Thách thức cho Mỹ</h4><p style="font-size:15px">Mỹ phụ thuộc nặng vào visa H-1B cho nhân tài công nghệ. Nếu dòng nhân tài Trung Quốc quay về, Mỹ mất lợi thế cốt lõi.</p></div>
+  </div>
+</div></div>
+
+<!-- S10 -->
+<div class="slide bg-white" data-n="10">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">III &middot; Nền kinh tế số</div></div>
+<div class="slide-inner">
+  <div class="section-num">III</div>
+  <h2>Siêu ứng dụng & Thanh toán di động</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div><h3 style="color:#16a34a;font-size:22px;margin-bottom:16px">WeChat &mdash; Siêu ứng dụng</h3><ul><li>Mạng xã hội + Thanh toán + Dịch vụ công</li><li>Mini Programs: 4 triệu ứng dụng con</li><li>Thay thế thẻ tín dụng, tiền mặt, thậm chí CMND</li><li>"Mobile-first leapfrog" &mdash; bỏ qua PC, nhảy thẳng vào mobile</li></ul></div>
+    <div class="card card-stat" style="border-top:3px solid #16a34a"><div class="stat" style="color:#16a34a;font-size:56px">900 tr+</div><div class="stat-label">Người dùng hoạt động hàng tháng</div><div style="margin-top:16px;font-size:14px;color:var(--text3)">Mỗi người dùng trung bình mở WeChat 10+ lần/ngày</div></div>
+  </div>
+</div></div>
+
+<!-- S11 -->
+<div class="slide bg-light" data-n="11">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">III &middot; Nền kinh tế số</div></div>
+<div class="slide-inner">
+  <h2>TikTok & Thuật toán đề xuất</h2><div class="divider"></div>
+  <div class="grid-2"><div><ul><li><span class="highlight">Thuật toán AI</span> là lợi thế cạnh tranh cốt lõi &mdash; không phải nội dung</li><li>ByteDance xây dựng hệ thống đề xuất tinh vi nhất thế giới</li><li>Xuất khẩu thành công ra toàn cầu: 1,5 tỷ người dùng</li><li>Mô hình kinh doanh AI-first: quảng cáo cá nhân hóa, e-commerce, livestream</li></ul></div>
+    <div class="card" style="border-left:4px solid var(--red)"><h4 style="color:var(--red)">Bài học TikTok</h4><p style="font-size:16px">Trung Quốc không chỉ tiêu thụ AI &mdash; họ <strong>xuất khẩu AI</strong> ra toàn cầu thông qua sản phẩm tiêu dùng. TikTok là minh chứng AI Trung Quốc có thể chinh phục thế giới.</p></div>
+  </div>
+</div></div>
+
+<!-- S12 -->
+<div class="slide bg-white" data-n="12">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">III &middot; Nền kinh tế số</div></div>
+<div class="slide-inner">
+  <h2>5G iABCD &mdash; Hạ tầng số thế hệ mới</h2><div class="divider"></div>
+  <div class="flow" style="justify-content:center;margin:28px 0">
+    <div class="flow-item" style="background:#eff6ff;border-color:rgba(37,99,235,.2);color:#2563eb">5G</div><div class="flow-arrow">+</div>
+    <div class="flow-item">IoT</div><div class="flow-arrow">+</div>
+    <div class="flow-item" style="background:var(--gold-light);border-color:rgba(212,175,55,.3);color:var(--gold-dark)">AI</div><div class="flow-arrow">+</div>
+    <div class="flow-item" style="background:#faf5ff;border-color:rgba(139,92,246,.2);color:#7c3aed">Blockchain</div><div class="flow-arrow">+</div>
+    <div class="flow-item" style="background:#fdf2f8;border-color:rgba(236,72,153,.2);color:#db2777">Cloud</div><div class="flow-arrow">+</div>
+    <div class="flow-item">Data</div>
+  </div>
+  <div class="grid-2"><div class="card"><h4 style="color:var(--red)">Trung Quốc đi đầu 5G</h4><p style="font-size:15px">Triển khai 2,3 triệu trạm 5G (nhiều hơn phần còn lại của thế giới cộng lại). Tốc độ phủ sóng nhanh nhất lịch sử viễn thông.</p></div>
+    <div class="card"><h4 style="color:var(--red)">Tích hợp toàn diện</h4><p style="font-size:15px">5G không chỉ là "internet nhanh hơn" &mdash; nó là nền tảng cho nhà máy thông minh, xe tự lái, phẫu thuật từ xa, thành phố thông minh.</p></div></div>
+</div></div>
+
+<!-- S13 Energy -->
+<div class="slide bg-gold-light" data-n="13">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IV &middot; Hạ tầng khổng lồ</div></div>
+<div class="slide-inner">
+  <div class="section-num">IV</div>
+  <h2>Năng lượng: Nền tảng của mọi thứ</h2><div class="divider"></div>
+  <div class="grid-3" style="margin-top:20px">
+    <div class="card card-stat" style="border-top:3px solid var(--gold-dark);background:#fff"><div class="stat" style="color:var(--gold-dark)">540 GW</div><div class="stat-label">Công suất mới năm 2025</div><p style="font-size:13px;margin-top:8px;color:var(--text3)">80% từ năng lượng tái tạo</p></div>
+    <div class="card card-stat" style="border-top:3px solid #16a34a;background:#fff"><div class="stat" style="color:#16a34a;font-size:36px">= Lưới điện Mỹ</div><div class="stat-label">Xây trong 4 năm</div><p style="font-size:13px;margin-top:8px;color:var(--text3)">Tương đương toàn bộ hạ tầng điện nước Mỹ</p></div>
+    <div class="card card-stat" style="border-top:3px solid #2563eb;background:#fff"><div class="stat" style="color:#2563eb">30 GW</div><div class="stat-label">Công suất data center</div><p style="font-size:13px;margin-top:8px;color:var(--text3)">Tăng 30% trong 1 năm</p></div>
+  </div>
+  <p style="font-size:17px;margin-top:20px">AI cần năng lượng khổng lồ. Trung Quốc đang xây dựng nền tảng năng lượng mà không quốc gia nào có thể bắt kịp tốc độ.</p>
+</div></div>
+
+<!-- S14 Data -->
+<div class="slide bg-white" data-n="14">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IV &middot; Hạ tầng khổng lồ</div></div>
+<div class="slide-inner">
+  <h2>Dữ liệu: "Yếu tố sản xuất" theo luật</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <ul><li>Luật pháp Trung Quốc <span class="highlight">công nhận dữ liệu là tài sản quốc gia</span> &mdash; yếu tố sản xuất thứ 5</li><li>Thành lập <strong>Sở Giao dịch Dữ liệu</strong> tại Thượng Hải, Bắc Kinh, Thẩm Quyến</li><li>Chương trình "Đông Số, Tây Tính" (&#19996;&#25968;&#35199;&#31639;) &mdash; xử lý dữ liệu miền Đông tại data center miền Tây</li><li>Khác biệt căn bản với phương Tây: dữ liệu là tài nguyên công, không chỉ tài sản tư nhân</li></ul>
+    <div class="card" style="background:var(--gold-light);border-color:rgba(212,175,55,.2)"><h4 style="color:var(--gold-dark)">Đông Số, Tây Tính</h4><p style="font-size:14px">8 trung tâm tính toán quốc gia kết nối 10 cụm data center. Dữ liệu từ Bắc Kinh, Thượng Hải &rarr; xử lý tại Quý Châu, Nội Mông (năng lượng rẻ, đất rộng).</p></div>
+  </div>
+</div></div>
+
+<!-- S15 Chips -->
+<div class="slide bg-red-light" data-n="15">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IV &middot; Hạ tầng khổng lồ</div></div>
+<div class="slide-inner">
+  <h2>Chip nội địa: Từ phụ thuộc đến tự chủ</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <table><tr><th>Chỉ số</th><th>Con số</th></tr>
+      <tr><td>Thị phần chip nội địa 2025</td><td><strong style="color:var(--red)">41%</strong> (từ &lt;10% năm 2023)</td></tr>
+      <tr><td>Huawei Ascend 950PR (2026)</td><td>750.000 chip sản xuất</td></tr>
+      <tr><td>Cambricon tăng trưởng</td><td><strong style="color:var(--red)">4.347%</strong></td></tr>
+      <tr><td>Alibaba chip Zhenwu</td><td>Cụm 10.000 chip tự thiết kế</td></tr></table>
+    <div class="card"><h4 style="color:var(--gold-dark)">Bài học</h4><p style="font-size:15px">Lệnh cấm của Mỹ không ngăn được Trung Quốc &mdash; ngược lại, nó <strong>thúc đẩy tự chủ chip</strong> nhanh hơn dự kiến.</p></div>
+  </div>
+</div></div>
+
+<!-- S16 Computing -->
+<div class="slide bg-white" data-n="16">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IV &middot; Hạ tầng khổng lồ</div></div>
+<div class="slide-inner">
+  <h2>Siêu hạ tầng tính toán</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card card-stat" style="border-top:3px solid var(--red)"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Mạng tính toán AI phân tán (FNTF)</div><div class="stat" style="font-size:42px;color:var(--red)">1.243 đạm</div><div class="stat-label">40 thành phố &middot; 34.175 đạm cáp quang</div></div>
+    <div class="card card-stat" style="border-top:3px solid var(--gold-dark)"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Đầu tư data center 2026</div><div class="stat" style="font-size:42px;color:var(--gold-dark)">$70 tỷ</div><div class="stat-label">Lớn nhất lịch sử hạ tầng số TQ</div></div>
+  </div>
+  <p style="font-size:17px;margin-top:20px">Mạng tính toán phân tán lớn nhất thế giới &mdash; cho phép bất kỳ doanh nghiệp nào, ở bất kỳ đâu tại Trung Quốc, truy cập sức mạnh AI như ở Silicon Valley.</p>
+</div></div>
+
+<!-- S17 Infographic -->
+<div class="slide bg-light" data-n="17">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IV &middot; Hạ tầng khổng lồ</div></div>
+<div class="slide-inner" style="align-items:center">
+  <h2 style="text-align:center">Chuỗi giá trị hạ tầng AI Trung Quốc</h2><div class="divider" style="margin:16px auto"></div>
+  <div class="flow" style="justify-content:center;margin:32px 0;flex-wrap:nowrap">
+    <div class="flow-item" style="background:var(--gold-light);border-color:rgba(212,175,55,.3);color:var(--gold-dark);min-width:130px">Năng lượng<div style="font-size:12px;opacity:.6;margin-top:4px">540 GW mới/năm</div></div><div class="flow-arrow">&rarr;</div>
+    <div class="flow-item" style="background:#eff6ff;border-color:rgba(37,99,235,.2);color:#2563eb;min-width:130px">Data Center<div style="font-size:12px;opacity:.6;margin-top:4px">$70 tỷ đầu tư</div></div><div class="flow-arrow">&rarr;</div>
+    <div class="flow-item" style="min-width:130px">Chip nội địa<div style="font-size:12px;opacity:.6;margin-top:4px">41% thị phần</div></div><div class="flow-arrow">&rarr;</div>
+    <div class="flow-item" style="background:var(--gold-light);border-color:rgba(212,175,55,.35);color:var(--gold-dark);min-width:130px">Mô hình AI<div style="font-size:12px;opacity:.6;margin-top:4px">700 tr lượt tải</div></div><div class="flow-arrow">&rarr;</div>
+    <div class="flow-item" style="background:#f0fdf4;border-color:rgba(22,163,74,.2);color:#16a34a;min-width:130px">Ứng dụng<div style="font-size:12px;opacity:.6;margin-top:4px">60% nhà máy tích hợp</div></div>
+  </div>
+  <p style="text-align:center;font-size:17px;color:var(--text3)">Mỗi tầng đều có đầu tư quốc gia &mdash; tạo thành chuỗi giá trị khép kín mà không quốc gia nào khác sở hữu</p>
+</div></div>
+
+<!-- S18 Mass Entrepreneurship -->
+<div class="slide bg-white" data-n="18">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">V &middot; Hệ sinh thái khởi nghiệp</div></div>
+<div class="slide-inner">
+  <div class="section-num">V</div>
+  <h2>"Đại chúng khởi nghiệp, Vạn chúng sáng tạo"</h2><p class="subtitle" style="font-family:'Instrument Serif',serif;font-style:italic">&#22823;&#20247;&#21019;&#19994;&#12289;&#19975;&#20247;&#21019;&#26032;</p><div class="divider"></div>
+  <div class="grid-2" style="margin-top:16px">
+    <ul><li>Chính sách quốc gia từ <span class="highlight">2015</span> của Thủ tướng Lý Khắc Cường</li><li>Biến khởi nghiệp thành <strong>phong trào toàn dân</strong></li><li>Hệ thống "không gian sáng tạo đại chúng" &mdash; hàng nghìn vườn ươm trên toàn quốc</li><li>Kết hợp: vốn nhà nước + hạ tầng miễn phí + thị trường nội địa khổng lồ</li></ul>
+    <div class="card" style="background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">Khác biệt với phương Tây</h4><p style="font-size:15px">Silicon Valley dựa vào VC tư nhân. Trung Quốc dùng <strong>bộ máy nhà nước</strong> để huy động toàn xã hội khởi nghiệp &mdash; từ chính sách, vốn, đất đai đến khách hàng đầu tiên.</p></div>
+  </div>
+</div></div>
+
+<!-- S19 Triangle -->
+<div class="slide bg-light" data-n="19">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">V &middot; Hệ sinh thái khởi nghiệp</div></div>
+<div class="slide-inner">
+  <h2>Tam giác Chính phủ &ndash; Tập đoàn &ndash; Startup</h2><div class="divider"></div>
+  <div class="grid-3" style="margin-top:24px">
+    <div class="card" style="text-align:center;border-top:3px solid var(--red)"><h4 style="color:var(--red)">Chính phủ</h4><p style="font-size:14px">Đặt chiến lược quốc gia, rót vốn ($56 tỷ quỹ VC nhà nước 2025), cung cấp hạ tầng, tạo thị trường mới</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Tập đoàn lớn (BAT+)</h4><p style="font-size:14px">Mở nền tảng, chia sẻ dữ liệu, cung cấp API & cloud, đào tạo nhân lực, đầu tư vào startup nhỏ</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid #16a34a"><h4 style="color:#16a34a">Startup</h4><p style="font-size:14px">Triển khai ứng dụng nhanh, thử nghiệm sản phẩm, phục vụ thị trường ngách, tạo đổi mới từ dưới lên</p></div>
+  </div>
+</div></div>
+
+<!-- S20 Speed -->
+<div class="slide bg-white" data-n="20">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">V &middot; Hệ sinh thái khởi nghiệp</div></div>
+<div class="slide-inner">
+  <h2>Tốc độ xây dựng "kiểu Trung Quốc"</h2><div class="divider"></div>
+  <div class="quote" style="margin-top:20px">Mỹ mất 3 năm xây một data center. Trung Quốc xây bệnh viện trong 1 cuối tuần.<div class="quote-author">&mdash; Jensen Huang, CEO NVIDIA</div></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card" style="border-left:4px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Vô Tích (Wuxi)</h4><p style="font-size:15px">Thưởng <span class="highlight">5 triệu NDT</span> cho ứng dụng OpenClaw trong công nghiệp.</p></div>
+    <div class="card" style="border-left:4px solid var(--red)"><h4 style="color:var(--red)">Tốc độ = Lợi thế cạnh tranh</h4><p style="font-size:15px">Khi phương Tây còn tranh luận về quy định AI, Trung Quốc đã triển khai. "Hãy chạy trước, sửa sau."</p></div>
+  </div>
+</div></div>
+
+<!-- S21 OPC -->
+<div class="slide bg-gold-light" data-n="21">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">V &middot; Hệ sinh thái khởi nghiệp</div></div>
+<div class="slide-inner">
+  <h2>OPC &mdash; "Công ty Một Người" thời AI</h2><div class="divider" style="background:var(--gold-dark)"></div>
+  <div class="grid-2" style="margin-top:16px">
+    <div>
+      <div class="grid-2" style="gap:12px;margin:0 0 16px 0">
+        <div class="card card-stat" style="padding:16px;background:#fff"><div class="stat" style="font-size:36px;color:var(--gold-dark)">16 triệu</div><div class="stat-label" style="font-size:13px">OPC tại Trung Quốc</div></div>
+        <div class="card card-stat" style="padding:16px;background:#fff"><div class="stat" style="font-size:36px;color:var(--red)">+47%</div><div class="stat-label" style="font-size:13px">Tăng trưởng YoY (H1/2025)</div></div>
+      </div>
+      <ul><li style="font-size:16px"><span class="highlight-gold">75%</span> founder OPC không có nền tảng kỹ thuật</li><li style="font-size:16px">Lợi thế lao động AI: gấp <span class="highlight-gold">72 lần</span> chi phí</li><li style="font-size:16px">2,86 triệu OPC mới chỉ trong nửa đầu 2025</li></ul>
+    </div>
+    <div class="card" style="background:#fff;border-color:rgba(212,175,55,.2)"><h4 style="font-size:15px;color:var(--gold-dark)">Chính sách hỗ trợ</h4><ul style="margin:8px 0"><li style="font-size:14px;padding:4px 0 4px 28px"><strong>23 thành phố</strong> ra khung hỗ trợ riêng</li><li style="font-size:14px;padding:4px 0 4px 28px"><strong>Quảng Đông:</strong> chính sách cấp tỉnh đầu tiên &mdash; 1.000 OPC đến 2028</li><li style="font-size:14px;padding:4px 0 4px 28px"><strong>Phố Đông (Thượng Hải):</strong> trợ cấp đến 300.000 NDT cho sức tính toán</li><li style="font-size:14px;padding:4px 0 4px 28px"><strong>Vũ Hán:</strong> cam kết bù lỗ nếu vỡ nợ</li><li style="font-size:14px;padding:4px 0 4px 28px">Văn phòng miễn phí, data center nhàn rỗi &rarr; vườn ươm OPC</li></ul></div>
+  </div>
+</div></div>
+
+<!-- S22 Tech War Map -->
+<div class="slide bg-light" data-n="22">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VI &middot; Cuộc chiến Công nghệ</div></div>
+<div class="slide-inner">
+  <div class="section-num">VI</div>
+  <h2>Bản đồ Cuộc chiến Công nghệ Mỹ &ndash; Trung</h2><div class="divider"></div>
+  <div class="grid-3" style="margin-top:20px">
+    <div class="card" style="text-align:center;border-top:3px solid var(--red)"><h4 style="color:var(--red)">Bán dẫn</h4><p style="font-size:14px">Lệnh cấm chip, ASML, TSMC, tự chủ sản xuất</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid #2563eb"><h4 style="color:#2563eb">5G & Viễn thông</h4><p style="font-size:14px">Huawei vs Qualcomm, tiêu chuẩn toàn cầu</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">AI & Mô hình</h4><p style="font-size:14px">OpenAI vs DeepSeek, mã nguồn mở vs độc quyền</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid #16a34a"><h4 style="color:#16a34a">Dữ liệu</h4><p style="font-size:14px">GDPR vs luật dữ liệu TQ, chủ quyền số</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Giáo dục</h4><p style="font-size:14px">Cuộc chiến nhân tài, STEM, visa H-1B</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid #7c3aed"><h4 style="color:#7c3aed">Không gian & Lượng tử</h4><p style="font-size:14px">GPS vs BeiDou, máy tính lượng tử</p></div>
+  </div>
+</div></div>
+
+<!-- S23 Chip Ban -->
+<div class="slide bg-white" data-n="23">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VI &middot; Cuộc chiến Công nghệ</div></div>
+<div class="slide-inner">
+  <h2>Lệnh cấm Chip & Phản ứng của Trung Quốc</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card" style="border-left:4px solid var(--red)"><h4 style="color:var(--red)">Mỹ cấm</h4><ul><li style="font-size:15px">Cấm xuất khẩu NVIDIA A100, H100 (10/2022)</li><li style="font-size:15px">Mở rộng: cấm cả A800, H800 (10/2023)</li><li style="font-size:15px">Hạn chế ASML bán máy in thạch bản EUV</li><li style="font-size:15px">Mục tiêu: kìm hãm AI Trung Quốc</li></ul></div>
+    <div class="card" style="border-left:4px solid #16a34a"><h4 style="color:#16a34a">Trung Quốc phản ứng</h4><ul><li style="font-size:15px"><strong>Tối ưu thuật toán</strong> thay vì phần cứng</li><li style="font-size:15px">DeepSeek: hiệu suất GPT-4 với chip yếu hơn</li><li style="font-size:15px">Phát triển chip riêng: Huawei Ascend, Cambricon</li><li style="font-size:15px">FP8 mixed precision, MoE &mdash; làm nhiều hơn với ít hơn</li></ul></div>
+  </div>
+</div></div>
+
+<!-- S24 Huawei -->
+<div class="slide bg-red-light" data-n="24">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VI &middot; Cuộc chiến Công nghệ</div></div>
+<div class="slide-inner">
+  <h2>Huawei & Cuộc chiến 5G</h2><div class="divider"></div>
+  <div class="timeline" style="margin-top:20px">
+    <div class="timeline-item"><div class="year">2019</div><div class="desc">Mỹ đưa Huawei vào danh sách đen Entity List &mdash; cấm mua chip Mỹ</div></div>
+    <div class="timeline-item"><div class="year">2020</div><div class="desc">Nhiều quốc gia phương Tây cấm thiết bị 5G Huawei</div></div>
+    <div class="timeline-item"><div class="year">2023</div><div class="desc">Huawei ra mắt Mate 60 Pro với chip Kirin 9000s &mdash; tự sản xuất 7nm</div></div>
+    <div class="timeline-item"><div class="year">2025</div><div class="desc">Ascend 910C/950PR &mdash; chip AI hiệu suất cao, phục vụ huấn luyện LLM</div></div>
+    <div class="timeline-item"><div class="year">2026</div><div class="desc">Hệ sinh thái Huawei Cloud + HarmonyOS + Ascend AI &mdash; tự chủ toàn diện</div></div>
+  </div>
+</div></div>
+
+<!-- S25 DeepSeek Intro -->
+<div class="slide bg-white" data-n="25">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VII &middot; DeepSeek</div></div>
+<div class="slide-inner">
+  <div class="section-num">VII</div>
+  <h2>DeepSeek là gì?</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <ul><li>Thành lập: <span class="highlight">2023</span> tại Hàng Châu</li><li>Xuất phát từ quỹ đầu tư lượng hóa <strong>High-Flyer</strong></li><li>Mục tiêu: xây dựng <span class="highlight">AGI mã nguồn mở</span></li><li>Founder: Lương Văn Phong &mdash; "người vô danh" của ngành AI</li><li>Không nhận vốn VC, tự tài trợ hoàn toàn</li><li>Triết lý: "Nghiên cứu thuần túy, mã nguồn mở, vì cộng đồng"</li></ul>
+    <div class="card card-stat" style="display:flex;flex-direction:column;justify-content:center;align-items:center;border-top:3px solid var(--gold-dark)"><h3 style="color:#2563eb;font-size:28px">&#28145;&#24230;&#27714;&#32034;</h3><p style="font-size:15px;color:var(--text3)">"Tìm kiếm chiều sâu"</p><div style="margin-top:16px;font-size:14px;color:var(--text3)">Hàng Châu, Trung Quốc</div></div>
+  </div>
+</div></div>
+
+<!-- S26 DeepSeek V3 -->
+<div class="slide bg-light" data-n="26">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VII &middot; DeepSeek</div></div>
+<div class="slide-inner">
+  <h2>Kiến trúc DeepSeek-V3</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:16px">
+    <table><tr><th>Thành phần</th><th>Chi tiết</th></tr><tr><td>Tổng tham số</td><td><strong class="highlight">671 tỷ</strong></td></tr><tr><td>Tham số kích hoạt</td><td><strong>37 tỷ</strong> (MoE)</td></tr><tr><td>Attention</td><td>Multi-head Latent Attention (MLA)</td></tr><tr><td>Độ chính xác</td><td>FP8 mixed precision</td></tr><tr><td>Chi phí huấn luyện</td><td><strong class="highlight">$5,6 triệu</strong></td></tr><tr><td>So sánh GPT-4</td><td>Chi phí thấp hơn <strong>~50 lần</strong></td></tr></table>
+    <div><div class="card" style="margin-bottom:12px;background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">MoE &mdash; Mixture of Experts</h4><p style="font-size:14px">671 tỷ tham số nhưng chỉ kích hoạt 37 tỷ cho mỗi truy vấn. Như có 671 chuyên gia nhưng chỉ gọi 37 người phù hợp nhất.</p></div>
+    <div class="card" style="background:var(--gold-light);border-color:rgba(212,175,55,.15)"><h4 style="color:var(--gold-dark)">MLA</h4><p style="font-size:14px">Nén cache KV xuống 93,3% &mdash; giảm bộ nhớ cần thiết, cho phép chạy trên phần cứng yếu hơn.</p></div></div>
+  </div>
+</div></div>
+
+<!-- S27 R1 -->
+<div class="slide bg-white" data-n="27">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VII &middot; DeepSeek</div></div>
+<div class="slide-inner">
+  <h2>DeepSeek-R1: Suy luận không cần giám sát</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div><h3 style="font-size:20px;margin-bottom:16px">GRPO &mdash; Group Relative Policy Optimization</h3><ul><li>Không cần mô hình reward riêng biệt</li><li>So sánh nhóm câu trả lời, tự học cái nào tốt hơn</li><li>Tiết kiệm tài nguyên đáng kể so với RLHF truyền thống</li><li>Mô hình tự phát triển chuỗi suy nghĩ (Chain of Thought)</li></ul></div>
+    <div class="card" style="background:var(--gold-light);border-color:rgba(212,175,55,.15)"><h4 style="color:var(--gold-dark)">"Khoảnh khắc Aha"</h4><p style="font-size:15px">Trong quá trình huấn luyện, DeepSeek-R1 bất ngờ phát triển khả năng tự kiểm tra và sửa lỗi &mdash; giống như khoảnh khắc "aha" khi con người đột nhiên hiểu ra vấn đề.</p><p style="font-size:14px;margin-top:12px;color:var(--text3)">Điều này xảy ra <strong>tự nhiên</strong>, không được lập trình sẵn.</p></div>
+  </div>
+</div></div>
+
+<!-- S28 V4 -->
+<div class="slide bg-light" data-n="28">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VII &middot; DeepSeek</div></div>
+<div class="slide-inner">
+  <h2>DeepSeek-V4 & Hiệu ứng chấn động</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div><div class="card" style="margin-bottom:16px;background:#eff6ff;border-color:rgba(37,99,235,.15)"><h4 style="color:#2563eb">DeepSeek-V4 (02/2026)</h4><p style="font-size:15px">Tối ưu cho coding &middot; Nâng cấp kiến trúc MoE &middot; Tiếp tục triết lý "làm nhiều hơn với ít hơn"</p></div><ul><li>Time Magazine: R1 = <span class="highlight">"Phát minh xuất sắc nhất 2025"</span></li><li>Hiệu suất ngang GPT-4/Claude</li><li>Chi phí thấp hơn <strong>10-20 lần</strong></li><li>Mã nguồn mở hoàn toàn</li></ul></div>
+    <div class="card card-stat" style="display:flex;flex-direction:column;justify-content:center"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Chi phí huấn luyện so sánh</div><div style="display:flex;align-items:flex-end;gap:16px;justify-content:center;margin:16px 0"><div style="text-align:center"><div style="width:50px;height:200px;background:var(--red-light);border:1px solid rgba(194,38,32,.2);border-radius:4px 4px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:12px;font-weight:700;color:var(--red)">$100M+</div><div style="font-size:12px;margin-top:4px;color:var(--text3)">GPT-4</div></div><div style="text-align:center"><div style="width:50px;height:20px;background:var(--gold-light);border:1px solid rgba(212,175,55,.2);border-radius:4px 4px 0 0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold-dark)">$5.6M</div><div style="font-size:12px;margin-top:4px;color:var(--text3)">DeepSeek-V3</div></div></div><div style="font-size:14px;text-align:center;color:var(--text3);margin-top:8px">Rẻ hơn ~18 lần</div></div>
+  </div>
+</div></div>
+
+<!-- S29 Two Loops -->
+<div class="slide bg-white" data-n="29">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <div class="section-num">VIII</div>
+  <h2>Mô hình "Lưỡng hoàn" (Two Loops)</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card" style="border-top:3px solid #2563eb"><h4 style="color:#2563eb;font-size:20px">Vòng Số (Digital Loop)</h4><p style="font-size:15px;margin-bottom:12px">Mô hình AI mã nguồn mở tạo hệ sinh thái phần mềm</p><ul><li style="font-size:14px">DeepSeek &rarr; nghiên cứu tiền tuyến</li><li style="font-size:14px">Qwen &rarr; thương mại hóa đại trà</li><li style="font-size:14px">ERNIE &rarr; chuyên sâu tiếng Trung</li><li style="font-size:14px">100.000+ mô hình phái sinh toàn cầu</li></ul></div>
+    <div class="card" style="border-top:3px solid #16a34a"><h4 style="color:#16a34a;font-size:20px">Vòng Vật lý (Physical Loop)</h4><p style="font-size:15px;margin-bottom:12px">AI tích hợp vào thế giới thực qua phần cứng</p><ul><li style="font-size:14px">Robot hình người (Unitree, Agibot)</li><li style="font-size:14px">Xe tự lái (Apollo, NIO, BYD)</li><li style="font-size:14px">Nhà máy thông minh + IoT</li><li style="font-size:14px">Drone nông nghiệp, logistics</li></ul></div>
+  </div>
+  <p style="text-align:center;font-size:16px;margin-top:16px;color:var(--text3)">Hai vòng tương hỗ: vòng số tạo "bộ não", vòng vật lý tạo "cơ thể"</p>
+</div></div>
+
+<!-- S30 Model Ecosystem -->
+<div class="slide bg-light" data-n="30">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <h2>Hệ sinh thái mô hình Trung Quốc</h2><div class="divider"></div>
+  <table style="margin-top:16px"><tr><th>Mô hình</th><th>Công ty</th><th>Định hướng</th><th>Điểm mạnh</th></tr>
+    <tr><td><strong style="color:var(--red)">DeepSeek</strong></td><td>High-Flyer</td><td>Nghiên cứu AGI</td><td>Hiệu quả tính toán, chi phí thấp nhất</td></tr>
+    <tr><td><strong style="color:var(--gold-dark)">Qwen</strong></td><td>Alibaba</td><td>Thương mại hóa</td><td>700M lượt tải, hệ sinh thái lớn nhất</td></tr>
+    <tr><td><strong style="color:#16a34a">Hunyuan</strong></td><td>Tencent</td><td>Đa phương thức</td><td>Video, hình ảnh, văn bản, 3D</td></tr>
+    <tr><td><strong style="color:#2563eb">ERNIE</strong></td><td>Baidu</td><td>Tiếng Trung</td><td>Hiểu ngữ cảnh tiếng Trung tốt nhất</td></tr>
+    <tr><td><strong style="color:#7c3aed">Kimi</strong></td><td>Moonshot AI</td><td>Long-context</td><td>Cửa sổ ngữ cảnh siêu dài, giá rẻ 4x</td></tr>
+    <tr><td><strong style="color:var(--red)">GLM</strong></td><td>Zhipu (Z.ai)</td><td>Doanh nghiệp</td><td>Agent AI, tích hợp công cụ</td></tr>
+  </table>
+</div></div>
+
+<!-- S31 Why Open Source -->
+<div class="slide bg-white" data-n="31">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <h2>Tại sao Trung Quốc all-in mã nguồn mở?</h2><div class="divider"></div>
+  <div class="quote" style="margin:16px 0">Đổi mới của Trung Quốc là mở và mã nguồn mở. Chúng tôi sẵn sàng chia sẻ công nghệ tự phát triển với thế giới.<div class="quote-author">&mdash; Thủ tướng Lý Cường tại WEF 2025</div></div>
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card" style="text-align:center;border-top:3px solid var(--red)"><h4 style="color:var(--red)">Địa chính trị</h4><p style="font-size:14px">Phá thế độc quyền AI của Mỹ, thu hút Global South, tạo "tiêu chuẩn Trung Quốc" toàn cầu</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Kinh tế</h4><p style="font-size:14px">Tạo hệ sinh thái phụ thuộc vào mô hình TQ; bán cloud, API, dịch vụ giá trị gia tăng</p></div>
+    <div class="card" style="text-align:center;border-top:3px solid #16a34a"><h4 style="color:#16a34a">Công nghệ</h4><p style="font-size:14px">Cộng đồng mã nguồn mở giúp cải tiến mô hình nhanh hơn; 100.000+ mô hình phái sinh</p></div>
+  </div>
+</div></div>
+
+<!-- S32 Qwen #1 -->
+<div class="slide bg-light" data-n="32">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <h2>Qwen: Mô hình mã nguồn mở #1 thế giới</h2><div class="divider"></div>
+  <div class="grid-3" style="margin-top:20px">
+    <div class="card card-stat" style="border-top:3px solid var(--gold-dark)"><div class="stat" style="font-size:44px;color:var(--gold-dark)">700 tr+</div><div class="stat-label">Lượt tải Hugging Face (01/2026)</div></div>
+    <div class="card card-stat" style="border-top:3px solid var(--red)"><div class="stat" style="font-size:44px;color:var(--red)">100.000+</div><div class="stat-label">Mô hình phái sinh</div></div>
+    <div class="card card-stat" style="border-top:3px solid #16a34a"><div class="stat" style="font-size:44px;color:#16a34a">#1</div><div class="stat-label">Vượt Meta Llama toàn cầu</div></div>
+  </div>
+  <p style="margin-top:20px;font-size:18px">Alibaba đã biến Qwen thành <span class="highlight">"Android của AI"</span> &mdash; nền tảng mở mà mọi người đều có thể xây dựng trên đó.</p>
+</div></div>
+
+<!-- S33 Qwen Panic -->
+<div class="slide bg-red" data-n="33">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark" style="background:rgba(255,255,255,.2);color:#fff">AI</div><span class="logo-text" style="color:rgba(255,255,255,.6)">XLEADER</span></div><div class="slide-number" style="color:rgba(255,255,255,.4)">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <h2 style="color:#fff">"Qwen Panic" &mdash; Nỗi sợ của Silicon Valley</h2><div class="divider" style="background:var(--gold)"></div>
+  <div class="grid-2" style="margin-top:16px">
+    <div><h3 style="font-size:18px;color:var(--gold);margin-bottom:12px">Tại sao gây sốc?</h3><ul><li style="font-size:16px">Alibaba phát hành liên tục mô hình hiệu suất cao &mdash; <span style="color:var(--gold);font-weight:700">miễn phí hoàn toàn</span></li><li style="font-size:16px">Đe dọa trực tiếp mô hình kinh doanh "tính phí cao" của OpenAI, Anthropic, Google</li><li style="font-size:16px">Ứng dụng Qwen cung cấp trợ lý AI đa năng miễn phí</li><li style="font-size:16px">Hiệu suất gần ngang frontier mà <strong>không cần phần cứng mạnh nhất</strong></li></ul></div>
+    <div><div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);margin-bottom:12px"><h4 style="color:var(--gold)">Khủng hoảng lãnh đạo</h4><p style="font-size:15px;color:rgba(255,255,255,.85)"><strong>3 lãnh đạo cấp cao</strong> rời Qwen trong 10 tuần đầu 2026 &mdash; bao gồm trưởng nhóm kỹ thuật sang Meta.</p></div><div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><h4 style="color:var(--gold)">Hệ quả cho phương Tây</h4><p style="font-size:15px;color:rgba(255,255,255,.85)">Nếu AI tốt nhất là miễn phí, ai sẽ trả $200/tháng cho ChatGPT Pro? Mô hình kinh doanh AI phương Tây đang bị đe dọa từ gốc rễ.</p></div></div>
+  </div>
+</div></div>
+
+<!-- S34 Global Share -->
+<div class="slide bg-white" data-n="34">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <h2>Thị phần toàn cầu bùng nổ</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card" style="text-align:center;background:var(--red-light);border-color:rgba(194,38,32,.15)"><div style="font-size:14px;color:var(--text3);margin-bottom:8px">Thị phần mô hình AI mở toàn cầu (MIT & Hugging Face)</div><div style="display:flex;justify-content:center;gap:32px;margin:12px 0"><div><div class="stat" style="font-size:40px;color:var(--red)">17,1%</div><div style="font-size:13px;color:var(--text3)">Trung Quốc</div></div><div style="font-family:Oswald;font-size:24px;color:var(--gold-dark);padding-top:12px">vs</div><div><div class="stat" style="font-size:40px;color:#2563eb">15,86%</div><div style="font-size:13px;color:var(--text3)">Mỹ</div></div></div><div style="font-size:14px;color:#16a34a;font-weight:600;margin-top:8px">Lần đầu tiên Trung Quốc vượt Mỹ</div></div>
+    <div><h3 style="font-size:18px;margin-bottom:12px">Global South đón nhận</h3><ul><li style="font-size:16px"><span class="highlight-green">Singapore:</span> AI Singapore chọn Qwen làm nền tảng</li><li style="font-size:16px"><span class="highlight-green">Malaysia:</span> Hệ sinh thái AI quốc gia chạy trên DeepSeek</li><li style="font-size:16px">Mã nguồn mở = con đường đến <strong>chủ quyền AI</strong></li><li style="font-size:16px">Trung Quốc đang trở thành "nhà cung cấp AI mặc định" cho phần lớn thế giới</li></ul></div>
+  </div>
+</div></div>
+
+<!-- S35 GAI vs AGI -->
+<div class="slide bg-light" data-n="35">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <h2>GAI vs AGI &mdash; Hai con đường</h2><div class="divider"></div>
+  <div class="vs-container" style="margin-top:20px">
+    <div class="vs-side"><h4 style="color:#2563eb">AGI &mdash; Phương Tây</h4><ul><li style="font-size:15px">Theo đuổi trí tuệ tổng quát</li><li style="font-size:15px">Cần siêu chip, siêu data center</li><li style="font-size:15px">$650 tỷ capex năm 2026</li><li style="font-size:15px">Tập trung vào benchmark</li><li style="font-size:15px">Mô hình: tính phí cao</li></ul></div>
+    <div class="vs-divider">vs</div>
+    <div class="vs-side" style="border-color:rgba(194,38,32,.2)"><h4 style="color:var(--red)">GAI &mdash; Trung Quốc</h4><ul><li style="font-size:15px">AI ứng dụng tổng quát</li><li style="font-size:15px">Tối ưu trên phần cứng hạn chế</li><li style="font-size:15px">Chi phí thấp, triển khai nhanh</li><li style="font-size:15px">Tập trung vào giá trị kinh tế</li><li style="font-size:15px">Mô hình: mã nguồn mở + MaaS</li></ul></div>
+  </div>
+</div></div>
+
+<!-- S36 MaaS -->
+<div class="slide bg-white" data-n="36">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">VIII &middot; Mã nguồn mở</div></div>
+<div class="slide-inner">
+  <h2>Model-as-a-Service (MaaS)</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <ul><li>Alibaba Cloud, Baidu Cloud, Tencent Cloud &mdash; cung cấp mô hình qua API</li><li><span class="highlight">Kimi K2.5</span> rẻ hơn GPT-5.2 gấp <strong>4 lần</strong></li><li>"Cuộc đua xuống đáy" về giá &mdash; nhưng tạo hệ sinh thái khổng lồ</li><li>Chiến lược: lỗ ngắn hạn &rarr; khóa khách hàng dài hạn</li></ul>
+    <div class="card" style="background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">Giống cuộc chiến cloud computing 2010s</h4><p style="font-size:15px">AWS, Azure, GCP đã giảm giá liên tục để chiếm thị phần cloud. Trung Quốc đang áp dụng cùng chiến thuật cho AI &mdash; và lần này, họ có mã nguồn mở như vũ khí bổ sung.</p></div>
+  </div>
+</div></div>
+
+<!-- S37 OpenClaw Intro -->
+<div class="slide bg-gold-light" data-n="37">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IX &middot; OpenClaw</div></div>
+<div class="slide-inner">
+  <div class="section-num">IX</div>
+  <h2>OpenClaw &mdash; Hiện tượng mã nguồn mở 2026</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <ul><li><span class="highlight">AI Agent mã nguồn mở</span> ra mắt 11/2025</li><li>Đột phá "khả năng thực thi" &mdash; trực tiếp thao tác máy tính</li><li>Quản lý email, xây dựng website, tự động hóa quy trình</li><li>Biểu tượng: <strong>Tôm hùm đỏ</strong></li><li>Mở hoàn toàn &mdash; ai cũng có thể cài đặt, tùy chỉnh, đóng góp</li></ul>
+    <div class="card card-stat" style="display:flex;flex-direction:column;justify-content:center;text-align:center;border-top:3px solid var(--red)"><div style="font-size:72px">&#129438;</div><h3 style="color:var(--red);font-size:24px">OpenClaw</h3><p style="font-size:15px;color:var(--text3);margin-top:8px">AI Agent mã nguồn mở phổ biến nhất thế giới</p></div>
+  </div>
+</div></div>
+
+<!-- S38 OpenClaw Movement -->
+<div class="slide bg-white" data-n="38">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IX &middot; OpenClaw</div></div>
+<div class="slide-inner">
+  <h2>"Nuôi tôm hùm" &mdash; Phong trào toàn dân</h2><div class="divider"></div>
+  <div class="grid-3" style="margin-top:20px">
+    <div class="card card-stat" style="border-top:3px solid var(--red)"><div class="stat" style="font-size:40px;color:var(--red)">20 tr</div><div class="stat-label">Người dùng/tháng</div></div>
+    <div class="card card-stat" style="border-top:3px solid var(--gold-dark)"><div class="stat" style="font-size:40px;color:var(--gold-dark)">250K</div><div class="stat-label">GitHub Stars</div></div>
+    <div class="card card-stat" style="border-top:3px solid #16a34a"><div class="stat" style="font-size:40px;color:#16a34a">#1</div><div class="stat-label">Tốc độ tăng trưởng OS</div></div>
+  </div>
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card"><h4 style="color:var(--red)">Tại sao "nuôi tôm hùm"?</h4><p style="font-size:15px">Người dùng Trung Quốc gọi việc cài đặt, huấn luyện và tùy chỉnh OpenClaw là "nuôi tôm hùm". Phong trào lan rộng từ kỹ sư đến nhân viên văn phòng, sinh viên.</p></div>
+    <div class="card"><h4 style="color:var(--red)">Nhanh hơn mọi kỷ lục</h4><p style="font-size:15px">Phát triển nhanh hơn Linux, React, và mọi dự án mã nguồn mở trước đó. Chứng minh sức mạnh cộng đồng AI Trung Quốc.</p></div>
+  </div>
+</div></div>
+
+<!-- S39 OpenClaw Real World -->
+<div class="slide bg-light" data-n="39">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">IX &middot; OpenClaw</div></div>
+<div class="slide-inner">
+  <h2>Từ phần mềm đến thế giới thực</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div><div class="card" style="margin-bottom:12px;border-left:4px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Vô Tích (Wuxi)</h4><p style="font-size:15px">Thưởng 5 triệu NDT cho ứng dụng OpenClaw trong robot và công nghiệp.</p></div>
+    <div class="card" style="border-left:4px solid #2563eb"><h4 style="color:#2563eb">Robot từ không gian</h4><p style="font-size:15px">ĐH Giao thông Thượng Hải + GuoXing Aerospace: thí nghiệm điều khiển robot hình người từ quỹ đạo qua OpenClaw.</p></div></div>
+    <div class="card"><h4 style="color:var(--red)">Hai mặt của đồng xu</h4><p style="font-size:15px;margin-bottom:12px">Chính phủ vừa thúc đẩy vừa kiểm soát:</p><ul><li style="font-size:14px"><span style="color:#16a34a">&#10003;</span> Trợ cấp sử dụng trong công nghiệp</li><li style="font-size:14px"><span style="color:#16a34a">&#10003;</span> Khuyến khích tích hợp vào nhà máy</li><li style="font-size:14px"><span style="color:var(--red)">&#9888;</span> Giám sát chặt rủi ro an ninh</li><li style="font-size:14px"><span style="color:var(--red)">&#9888;</span> Yêu cầu đánh giá bảo mật trước triển khai</li></ul></div>
+  </div>
+</div></div>
+
+<!-- S40 Cosmotechnics -->
+<div class="slide bg-cream" data-n="40">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">X &middot; Triết học & Văn hóa</div></div>
+<div class="slide-inner">
+  <div class="section-num">X</div>
+  <h2>Cosmotechnics &mdash; Triết học công nghệ Trung Quốc</h2><div class="divider"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <ul><li><span class="highlight">Nho giáo:</span> Công nghệ phục vụ trật tự xã hội, hài hòa</li><li><span class="highlight">Đạo giáo:</span> Con người và máy không đối lập, mà bổ sung</li><li><span class="highlight">Phật giáo:</span> AI như công cụ giác ngộ, không phải đe dọa</li><li>Phương Tây: <em>"AI sẽ thay thế con người"</em> (lo sợ)</li><li>Trung Quốc: <em>"AI giúp con người tiến hóa"</em> (đón nhận)</li></ul>
+    <div class="card" style="background:#fff"><h4 style="color:var(--gold-dark)">Hệ quả thực tiễn</h4><p style="font-size:15px">Tâm lý "đón nhận thay vì lo sợ" giải thích tại sao Trung Quốc triển khai AI nhanh hơn &mdash; ít rào cản tâm lý xã hội, ít tranh luận đạo đức kéo dài.</p></div>
+  </div>
+</div></div>
+
+<!-- S41 Shanzhai -->
+<div class="slide bg-white" data-n="41">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">X &middot; Triết học & Văn hóa</div></div>
+<div class="slide-inner">
+  <h2>"Shanzhai" trong AI &mdash; Từ sao chép đến sáng tạo</h2><div class="divider"></div>
+  <div class="flow" style="justify-content:center;margin:28px 0">
+    <div class="flow-item">Sao chép<div style="font-size:12px;opacity:.6">(1980-2000)</div></div><div class="flow-arrow">&rarr;</div>
+    <div class="flow-item" style="background:var(--gold-light);border-color:rgba(212,175,55,.3);color:var(--gold-dark)">Cải tiến<div style="font-size:12px;opacity:.6">(2000-2015)</div></div><div class="flow-arrow">&rarr;</div>
+    <div class="flow-item" style="background:#f0fdf4;border-color:rgba(22,163,74,.2);color:#16a34a">Đổi mới<div style="font-size:12px;opacity:.6">(2015-2023)</div></div><div class="flow-arrow">&rarr;</div>
+    <div class="flow-item" style="background:var(--red);border-color:var(--red);color:#fff">Dẫn đầu<div style="font-size:12px;opacity:.8">(2024-nay)</div></div>
+  </div>
+  <div class="grid-2"><div class="card"><h4 style="color:var(--red)">"Tiên học hỏi, sau đổi mới"</h4><p style="font-size:15px">Trung Quốc học kiến trúc Transformer từ Google, rồi tạo ra MoE + MLA + GRPO &mdash; những đổi mới gốc mà phương Tây chưa nghĩ đến.</p></div>
+    <div class="card"><h4 style="color:var(--red)">DeepSeek = đỉnh cao Shanzhai</h4><p style="font-size:15px">Không sao chép GPT-4, mà tạo kiến trúc hoàn toàn mới đạt hiệu suất tương đương với chi phí thấp hơn 18 lần. Đây là sáng tạo, không phải bắt chước.</p></div>
+  </div>
+</div></div>
+
+<!-- S42 Two Models -->
+<div class="slide bg-red" data-n="42">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark" style="background:rgba(255,255,255,.2);color:#fff">AI</div><span class="logo-text" style="color:rgba(255,255,255,.6)">XLEADER</span></div><div class="slide-number" style="color:rgba(255,255,255,.4)">XI &middot; So sánh</div></div>
+<div class="slide-inner">
+  <div class="section-num" style="background:rgba(255,255,255,.2);color:#fff">XI</div>
+  <h2 style="color:#fff">Hai mô hình, hai triết lý</h2><div class="divider" style="background:var(--gold)"></div>
+  <div class="vs-container" style="margin-top:20px">
+    <div class="vs-side" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><h4 style="font-size:20px;color:#fff;border-color:rgba(255,255,255,.3)">Mỹ: "Tăng tốc"</h4><ul><li style="font-size:15px">Đổ tiền vào AGI: $650 tỷ capex 2026</li><li style="font-size:15px">Mô hình khổng lồ, siêu chip</li><li style="font-size:15px">Kinh doanh: tính phí cao, độc quyền</li><li style="font-size:15px">Triết lý: "Ai có chip mạnh nhất thắng"</li><li style="font-size:15px">Rủi ro: bong bóng đầu tư, 85% chi AI không sinh lời</li></ul></div>
+    <div class="vs-divider" style="color:var(--gold)">vs</div>
+    <div class="vs-side" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><h4 style="font-size:20px;color:#fff;border-color:rgba(255,255,255,.3)">Trung Quốc: "Khuếch tán"</h4><ul><li style="font-size:15px">Mã nguồn mở + tích hợp toàn nền kinh tế</li><li style="font-size:15px">Tối ưu thuật toán, chip nội địa</li><li style="font-size:15px">Kinh doanh: miễn phí/giá rẻ, MaaS</li><li style="font-size:15px">Triết lý: "Ai triển khai nhanh nhất thắng"</li><li style="font-size:15px">Rủi ro: phụ thuộc nhà nước, kiểm duyệt</li></ul></div>
+  </div>
+</div></div>
+
+<!-- S43 Comparison Table -->
+<div class="slide bg-white" data-n="43">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">XI &middot; So sánh</div></div>
+<div class="slide-inner">
+  <h2>Bảng so sánh tương quan lực lượng</h2><div class="divider"></div>
+  <table style="margin-top:16px"><tr><th style="width:35%">Chỉ số</th><th style="width:30%">Mỹ</th><th style="width:30%">Trung Quốc</th></tr>
+    <tr><td>Đầu tư AI tư nhân (2025)</td><td><strong>$285,9 tỷ</strong></td><td>$12,4 tỷ</td></tr>
+    <tr><td>Tỷ lệ đầu tư</td><td colspan="2" style="text-align:center;color:var(--gold-dark)"><strong>23 : 1</strong></td></tr>
+    <tr><td>Khoảng cách hiệu suất mô hình</td><td colspan="2" style="text-align:center">17,5&ndash;31,6 điểm (2023) &rarr; <strong style="color:#16a34a">chỉ còn 2,7 điểm</strong> (2026)</td></tr>
+    <tr><td>Thị phần mô hình mở</td><td>15,86%</td><td><strong style="color:#16a34a">17,1%</strong> (vượt Mỹ)</td></tr>
+    <tr><td>Nhà máy tích hợp AI</td><td>~35%</td><td><strong style="color:#16a34a">60%+</strong></td></tr>
+    <tr><td>Chiến lược chủ đạo</td><td>AGI + phần cứng</td><td><strong>GAI + mã nguồn mở</strong></td></tr>
+    <tr><td>Mô hình kinh doanh</td><td>Độc quyền, tính phí</td><td><strong>Mở, MaaS</strong></td></tr>
+  </table>
+</div></div>
+
+<!-- S44 Paradox -->
+<div class="slide bg-red-light" data-n="44">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">XI &middot; So sánh</div></div>
+<div class="slide-inner" style="text-align:center;align-items:center">
+  <h2>Nghịch lý lớn nhất của cuộc đua AI</h2><div class="divider" style="margin:16px auto"></div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card card-stat" style="background:#fff"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Chi ít hơn</div><div class="stat" style="font-size:72px;color:var(--gold-dark)">23x</div></div>
+    <div class="card card-stat" style="background:#fff"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Khoảng cách còn lại</div><div class="stat" style="font-size:72px;color:#16a34a">2,7%</div></div>
+  </div>
+  <p style="margin-top:24px;max-width:700px;font-size:18px;line-height:1.6"><span class="highlight">Tối ưu thuật toán</span> thay vì ném tiền vào phần cứng &middot; <span class="highlight-green">Mã nguồn mở</span> tạo đòn bẩy cộng đồng &middot; <span class="highlight">Tốc độ triển khai</span> vượt trội &middot; <span class="highlight-blue">Hạ tầng năng lượng</span> mạnh mẽ</p>
+</div></div>
+
+<!-- S45 Five Lessons -->
+<div class="slide bg-white" data-n="45">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark">AI</div><span class="logo-text">XLEADER</span></div><div class="slide-number">XII &middot; Bài học</div></div>
+<div class="slide-inner">
+  <div class="section-num">XII</div>
+  <h2>5 Bài học từ sự trỗi dậy của Trung Quốc</h2><div class="divider"></div>
+  <ul class="numbered" style="margin-top:20px">
+    <li style="font-size:19px;padding:12px 0 12px 40px"><strong class="highlight">Ý chí chính trị xuyên suốt</strong> &mdash; Từ chiến lược quốc gia đến hành động địa phương, cả hệ thống cùng hướng về một mục tiêu</li>
+    <li style="font-size:19px;padding:12px 0 12px 40px"><strong class="highlight">Tốc độ triển khai quyết liệt</strong> &mdash; "Chạy trước, sửa sau" &mdash; không chờ hoàn hảo mới bắt đầu</li>
+    <li style="font-size:19px;padding:12px 0 12px 40px"><strong class="highlight">Dữ liệu là tài sản chiến lược</strong> &mdash; Biến dữ liệu thành yếu tố sản xuất được luật pháp bảo vệ và giao dịch</li>
+    <li style="font-size:19px;padding:12px 0 12px 40px"><strong class="highlight">Mã nguồn mở là vũ khí địa chính trị</strong> &mdash; Không chỉ là kỹ thuật, mà là chiến lược giành ảnh hưởng toàn cầu</li>
+    <li style="font-size:19px;padding:12px 0 12px 40px"><strong class="highlight">Ứng dụng trước, nghiên cứu sau</strong> &mdash; GAI thay vì AGI &mdash; tạo giá trị kinh tế ngay, không chờ đột phá lý thuyết</li>
+  </ul>
+</div></div>
+
+<!-- S46 Open Question -->
+<div class="slide bg-red" data-n="46">
+<div class="brand-bar"><div class="brand-logo"><div class="logo-mark" style="background:rgba(255,255,255,.2);color:#fff">AI</div><span class="logo-text" style="color:rgba(255,255,255,.6)">XLEADER</span></div><div class="slide-number" style="color:rgba(255,255,255,.4)">XII &middot; Kết thúc</div></div>
+<div class="slide-inner" style="text-align:center;justify-content:center;align-items:center">
+  <h1 style="font-size:44px;max-width:800px;line-height:1.3;text-transform:uppercase;color:#fff">"Trong cuộc đua AI toàn cầu,<br>chúng ta đứng ở đâu<br>và cần làm gì?"</h1>
+  <div class="divider" style="margin:24px auto;background:var(--gold)"></div>
+  <p style="font-size:20px;color:rgba(255,255,255,.85);max-width:600px;font-family:'Instrument Serif',serif;font-style:italic">Mô hình tăng trưởng mới trong kỷ nguyên AI<br>không chờ ai &mdash; nó đang được viết ngay lúc này.</p>
+</div></div>
+
+<!-- S47 Thank You -->
+<div class="slide bg-white" data-n="47">
+<div class="slide-inner" style="text-align:center;justify-content:center;align-items:center">
+  <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:24px">
+    <div style="width:56px;height:56px;background:var(--red);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-size:20px;font-weight:700;color:var(--gold)">AI</div>
+    <div style="text-align:left"><div style="font-family:Oswald,sans-serif;font-size:16px;font-weight:600;letter-spacing:3px;color:var(--red)">XLEADER ACADEMY</div><div style="font-family:Oswald,sans-serif;font-size:12px;letter-spacing:2px;color:var(--text3)">AIVN SUMMIT #01</div></div>
+  </div>
+  <h1 style="font-size:52px;text-transform:uppercase">Cảm ơn!</h1>
+  <div class="divider" style="margin:20px auto"></div>
+  <p style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--text3);font-style:italic;margin-bottom:32px">Mô hình tăng trưởng mới trong kỷ nguyên AI</p>
+  <div style="font-size:16px;color:var(--text3)"><div style="margin-bottom:8px">Chuẩn bị: <strong style="color:var(--red)">Quang Nguyễn</strong></div><div style="margin-bottom:8px">info@xleader.vn &middot; Hotline: 0966 890 189</div><div>Vinhomes Times City, Hà Nội</div></div>
+  <div style="margin-top:32px;font-family:Oswald,sans-serif;font-size:13px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;opacity:.4">Q&A &mdash; XIN MỜI ĐẶT CÂU HỎI</div>
+</div></div>
+
+</div>
+
+<script>
+let current=0;const slides=document.querySelectorAll('.slide'),total=slides.length,progress=document.getElementById('progress'),counter=document.getElementById('counter');
+function show(n){if(n<0||n>=total)return;slides[current].classList.remove('active');current=n;slides[current].classList.add('active');progress.style.width=((current+1)/total*100)+'%';counter.textContent=(current+1)+' / '+total}
+function next(){show(current+1)}function prev(){show(current-1)}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter')next();else if(e.key==='ArrowLeft'||e.key==='Backspace')prev();else if(e.key==='f'||e.key==='F')toggleFS();else if(e.key==='Home')show(0);else if(e.key==='End')show(total-1)});
+show(0);
+</script>
+</body>
+</html>
