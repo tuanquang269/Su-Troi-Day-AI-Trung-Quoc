@@ -139,6 +139,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
 .tag-blue{background:#eff6ff;color:#2563eb;border:1px solid rgba(37,99,235,.2)}
 .tag-green{background:#f0fdf4;color:#16a34a;border:1px solid rgba(22,163,74,.2)}
 
+/* SOURCE LINK */
+.src{position:absolute;bottom:16px;right:40px;font-size:11px;color:var(--text3);opacity:.45;font-family:'Inter',sans-serif}
+.src a{color:var(--text3);text-decoration:none;border-bottom:1px dotted var(--text3)}
+.src a:hover{color:var(--red);border-color:var(--red);opacity:1}
+.bg-red .src,.bg-red-dark .src{color:rgba(255,255,255,.35)}
+.bg-red .src a,.bg-red-dark .src a{color:rgba(255,255,255,.35);border-color:rgba(255,255,255,.25)}
+
 /* ANIMATION */
 .slide.active .slide-inner>*{animation:fadeUp .6s ease both}
 .slide.active .slide-inner>*:nth-child(1){animation-delay:.05s}
@@ -194,6 +201,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
       <div style="margin-top:16px;font-size:15px;color:var(--text3)">Wuzhen, Trung Quốc &middot; 23, 25, 27 tháng 5/2017</div>
     </div>
   </div>
+<div class="src">&gt; <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Ke_Jie" target="_blank">Wikipedia: AlphaGo vs Ke Jie</a></div>
 </div></div>
 
 <!-- S3 -->
@@ -223,6 +231,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="timeline-item"><div class="year">2030</div><div class="desc"><strong class="highlight">Dẫn đầu thế giới</strong> về AI, trở thành trung tâm đổi mới toàn cầu</div></div>
   </div>
   <div class="card" style="margin-top:20px;background:var(--red-light);border-color:rgba(194,38,32,.15)"><p style="font-size:16px">Ngân sách: Hàng trăm tỷ NDT từ trung ương + địa phương &middot; Mỗi tỉnh thành đều phải có kế hoạch AI riêng</p></div>
+<div class="src">&gt; <a href="https://digichina.stanford.edu/work/full-translation-chinas-new-generation-artificial-intelligence-development-plan-2017/" target="_blank">Stanford DigiChina: Bản dịch toàn văn</a></div>
 </div></div>
 
 <!-- S5 -->
@@ -238,6 +247,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card" style="border-top:3px solid #16a34a"><div class="tag tag-green">Làn sóng 3</div><h4 style="margin-top:8px;color:#16a34a">Perception AI</h4><p>Nhận diện khuôn mặt, giọng nói, IoT</p><div style="margin-top:12px;font-size:13px;color:#16a34a;font-weight:600">TQ Mạnh</div></div>
     <div class="card" style="border-top:3px solid var(--gold-dark)"><div class="tag tag-gold">Làn sóng 4</div><h4 style="margin-top:8px;color:var(--gold-dark)">Autonomous AI</h4><p>Xe tự lái, robot, drone, nhà máy thông minh</p><div style="margin-top:12px;font-size:13px;color:var(--text3);font-weight:600">Đang cạnh tranh</div></div>
   </div>
+<div class="src">&gt; <a href="https://kaifulee.medium.com/the-four-waves-of-a-i-46e7e627c054" target="_blank">Kai-Fu Lee: The Four Waves of A.I.</a></div>
 </div></div>
 
 <!-- S6 -->
@@ -259,11 +269,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
 <div class="slide-inner">
   <h2>Lợi thế dữ liệu khổng lồ</h2><div class="divider"></div>
   <div class="grid-3" style="margin-top:20px">
-    <div class="card card-stat" style="border-top:3px solid var(--red)"><div class="stat" style="color:var(--gold-dark)">1,4 tỷ</div><div class="stat-label">Dân số trực tuyến</div></div>
+    <div class="card card-stat" style="border-top:3px solid var(--red)"><div class="stat" style="color:var(--gold-dark)">1,1 tỷ</div><div class="stat-label">Người dùng internet</div></div>
     <div class="card card-stat" style="border-top:3px solid var(--gold-dark)"><div class="stat" style="color:#16a34a">900 tr</div><div class="stat-label">Người dùng thanh toán di động</div></div>
     <div class="card card-stat" style="border-top:3px solid var(--red)"><div class="stat" style="color:var(--red)">50x</div><div class="stat-label">Giao dịch mobile so với Mỹ</div></div>
   </div>
   <p style="margin-top:20px;font-size:18px">WeChat, Alipay, Meituan, Douyin tạo ra <span class="highlight">nguồn dữ liệu hành vi người dùng lớn nhất thế giới</span> &mdash; nhiên liệu không thể thay thế cho huấn luyện AI.</p>
+<div class="src">&gt; <a href="https://english.www.gov.cn/archive/statistics/202501/18/content_WS678ae7f6c6d0868f4e8eef08.html" target="_blank">China Gov Statistics</a> &middot; <a href="https://www.scmp.com/tech/apps-gaming/article/2134011" target="_blank">SCMP: Mobile Payments</a></div>
 </div></div>
 
 <!-- S8 -->
@@ -276,6 +287,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card" style="border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark);font-size:22px">Alibaba</h4><p style="font-size:14px;color:var(--text3);margin-bottom:12px">Thương mại & Cloud</p><ul><li style="font-size:15px">Qwen &mdash; mô hình mở #1 thế giới</li><li style="font-size:15px">Alibaba Cloud &mdash; hạ tầng AI</li><li style="font-size:15px">$53 tỷ đầu tư AI (3 năm)</li></ul></div>
     <div class="card" style="border-top:3px solid #16a34a"><h4 style="color:#16a34a;font-size:22px">Tencent</h4><p style="font-size:14px;color:var(--text3);margin-bottom:12px">Mạng xã hội & Game</p><ul><li style="font-size:15px">Hunyuan &mdash; đa phương thức</li><li style="font-size:15px">WeChat AI tích hợp</li><li style="font-size:15px">Gaming AI + đầu tư startup</li></ul></div>
   </div>
+<div class="src">&gt; <a href="https://www.scmp.com/tech/big-tech/article/3339765" target="_blank">SCMP: Qwen</a> &middot; <a href="https://www.prnewswire.com/news-releases/baidu-unveils-ernie-5-0-302614531.html" target="_blank">Baidu ERNIE</a> &middot; <a href="https://www.tencent.com/en-us/articles/2202235.html" target="_blank">Tencent Hunyuan</a></div>
 </div></div>
 
 <!-- S9 -->
@@ -284,9 +296,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
 <div class="slide-inner">
   <h2>Giáo dục & Nhân tài</h2><div class="divider"></div>
   <div class="grid-2" style="margin-top:20px">
-    <ul><li>Điểm <span class="highlight">PISA cao nhất thế giới</span> (toán, khoa học, đọc hiểu)</li><li>Vượt Mỹ về số bài nghiên cứu khoa học từ 2018</li><li>Hàng năm đào tạo <span class="highlight">~4,7 triệu</span> kỹ sư STEM</li><li>Hút nhân tài từ Silicon Valley về nước: chương trình "Ngàn Nhân Tài"</li><li>47% nghiên cứu sinh AI tại Mỹ là người Trung Quốc</li></ul>
+    <ul><li>Điểm <span class="highlight">PISA cao nhất thế giới</span> (toán, khoa học, đọc hiểu)</li><li>Vượt Mỹ về số bài nghiên cứu khoa học từ 2018</li><li>Hàng năm đào tạo <span class="highlight">~4,7 triệu</span> kỹ sư STEM</li><li>Hút nhân tài từ Silicon Valley về nước: chương trình "Ngàn Nhân Tài"</li><li>47% nhà nghiên cứu AI hàng đầu thế giới có gốc Trung Quốc</li></ul>
     <div class="card" style="background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">Thách thức cho Mỹ</h4><p style="font-size:15px">Mỹ phụ thuộc nặng vào visa H-1B cho nhân tài công nghệ. Nếu dòng nhân tài Trung Quốc quay về, Mỹ mất lợi thế cốt lõi.</p></div>
   </div>
+<div class="src">&gt; <a href="https://worldpopulationreview.com/country-rankings/pisa-scores-by-country" target="_blank">PISA Scores</a> &middot; <a href="https://archivemacropolo.org/interactive/digital-projects/the-global-ai-talent-tracker/" target="_blank">MacroPolo AI Talent Tracker</a></div>
 </div></div>
 
 <!-- S10 -->
@@ -299,6 +312,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div><h3 style="color:#16a34a;font-size:22px;margin-bottom:16px">WeChat &mdash; Siêu ứng dụng</h3><ul><li>Mạng xã hội + Thanh toán + Dịch vụ công</li><li>Mini Programs: 4 triệu ứng dụng con</li><li>Thay thế thẻ tín dụng, tiền mặt, thậm chí CMND</li><li>"Mobile-first leapfrog" &mdash; bỏ qua PC, nhảy thẳng vào mobile</li></ul></div>
     <div class="card card-stat" style="border-top:3px solid #16a34a"><div class="stat" style="color:#16a34a;font-size:56px">900 tr+</div><div class="stat-label">Người dùng hoạt động hàng tháng</div><div style="margin-top:16px;font-size:14px;color:var(--text3)">Mỗi người dùng trung bình mở WeChat 10+ lần/ngày</div></div>
   </div>
+<div class="src">&gt; <a href="https://www.businessofapps.com/data/wechat-statistics/" target="_blank">Business of Apps: WeChat Statistics</a></div>
 </div></div>
 
 <!-- S11 -->
@@ -309,6 +323,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
   <div class="grid-2"><div><ul><li><span class="highlight">Thuật toán AI</span> là lợi thế cạnh tranh cốt lõi &mdash; không phải nội dung</li><li>ByteDance xây dựng hệ thống đề xuất tinh vi nhất thế giới</li><li>Xuất khẩu thành công ra toàn cầu: 1,5 tỷ người dùng</li><li>Mô hình kinh doanh AI-first: quảng cáo cá nhân hóa, e-commerce, livestream</li></ul></div>
     <div class="card" style="border-left:4px solid var(--red)"><h4 style="color:var(--red)">Bài học TikTok</h4><p style="font-size:16px">Trung Quốc không chỉ tiêu thụ AI &mdash; họ <strong>xuất khẩu AI</strong> ra toàn cầu thông qua sản phẩm tiêu dùng. TikTok là minh chứng AI Trung Quốc có thể chinh phục thế giới.</p></div>
   </div>
+<div class="src">&gt; <a href="https://sproutsocial.com/insights/tiktok-algorithm/" target="_blank">Sprout Social: TikTok Algorithm</a></div>
 </div></div>
 
 <!-- S12 -->
@@ -326,6 +341,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
   </div>
   <div class="grid-2"><div class="card"><h4 style="color:var(--red)">Trung Quốc đi đầu 5G</h4><p style="font-size:15px">Triển khai 2,3 triệu trạm 5G (nhiều hơn phần còn lại của thế giới cộng lại). Tốc độ phủ sóng nhanh nhất lịch sử viễn thông.</p></div>
     <div class="card"><h4 style="color:var(--red)">Tích hợp toàn diện</h4><p style="font-size:15px">5G không chỉ là "internet nhanh hơn" &mdash; nó là nền tảng cho nhà máy thông minh, xe tự lái, phẫu thuật từ xa, thành phố thông minh.</p></div></div>
+<div class="src">&gt; <a href="https://www.rcrwireless.com/20230103/5g/chinese-telcos-deploy-2-million-5g-base-stations-nationwide" target="_blank">RCR Wireless: 5G Stations</a></div>
 </div></div>
 
 <!-- S13 Energy -->
@@ -340,6 +356,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card card-stat" style="border-top:3px solid #2563eb;background:#fff"><div class="stat" style="color:#2563eb">30 GW</div><div class="stat-label">Công suất data center</div><p style="font-size:13px;margin-top:8px;color:var(--text3)">Tăng 30% trong 1 năm</p></div>
   </div>
   <p style="font-size:17px;margin-top:20px">AI cần năng lượng khổng lồ. Trung Quốc đang xây dựng nền tảng năng lượng mà không quốc gia nào có thể bắt kịp tốc độ.</p>
+<div class="src">&gt; <a href="https://carboncredits.com/china-adds-power-7x-more-than-the-us-in-2025-with-500b-energy-build-out-in-a-single-year/" target="_blank">Carbon Credits: China 540 GW</a></div>
 </div></div>
 
 <!-- S14 Data -->
@@ -351,6 +368,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <ul><li>Luật pháp Trung Quốc <span class="highlight">công nhận dữ liệu là tài sản quốc gia</span> &mdash; yếu tố sản xuất thứ 5</li><li>Thành lập <strong>Sở Giao dịch Dữ liệu</strong> tại Thượng Hải, Bắc Kinh, Thẩm Quyến</li><li>Chương trình "Đông Số, Tây Tính" (&#19996;&#25968;&#35199;&#31639;) &mdash; xử lý dữ liệu miền Đông tại data center miền Tây</li><li>Khác biệt căn bản với phương Tây: dữ liệu là tài nguyên công, không chỉ tài sản tư nhân</li></ul>
     <div class="card" style="background:var(--gold-light);border-color:rgba(212,175,55,.2)"><h4 style="color:var(--gold-dark)">Đông Số, Tây Tính</h4><p style="font-size:14px">8 trung tâm tính toán quốc gia kết nối 10 cụm data center. Dữ liệu từ Bắc Kinh, Thượng Hải &rarr; xử lý tại Quý Châu, Nội Mông (năng lượng rẻ, đất rộng).</p></div>
   </div>
+<div class="src">&gt; <a href="https://www.cfr.org/blog/chinas-latest-national-infrastructure-project-spotlights-computing-capabilities" target="_blank">CFR: East Data West Computing</a></div>
 </div></div>
 
 <!-- S15 Chips -->
@@ -366,6 +384,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
       <tr><td>Alibaba chip Zhenwu</td><td>Cụm 10.000 chip tự thiết kế</td></tr></table>
     <div class="card"><h4 style="color:var(--gold-dark)">Bài học</h4><p style="font-size:15px">Lệnh cấm của Mỹ không ngăn được Trung Quốc &mdash; ngược lại, nó <strong>thúc đẩy tự chủ chip</strong> nhanh hơn dự kiến.</p></div>
   </div>
+<div class="src">&gt; <a href="https://www.tomshardware.com/tech-industry/nvidia-market-share-in-china-falls-to-less-than-60-percent" target="_blank">Tom's Hardware: Chip 41%</a> &middot; <a href="https://www.unite.ai/huaweis-ascend-910c-a-bold-challenge-to-nvidia-in-the-ai-chip-market/" target="_blank">Unite.AI: Ascend</a></div>
 </div></div>
 
 <!-- S16 Computing -->
@@ -378,6 +397,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card card-stat" style="border-top:3px solid var(--gold-dark)"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Đầu tư data center 2026</div><div class="stat" style="font-size:42px;color:var(--gold-dark)">$70 tỷ</div><div class="stat-label">Lớn nhất lịch sử hạ tầng số TQ</div></div>
   </div>
   <p style="font-size:17px;margin-top:20px">Mạng tính toán phân tán lớn nhất thế giới &mdash; cho phép bất kỳ doanh nghiệp nào, ở bất kỳ đâu tại Trung Quốc, truy cập sức mạnh AI như ở Silicon Valley.</p>
+<div class="src">&gt; <a href="https://www.scmp.com/news/china/science/article/3335773" target="_blank">SCMP: FNTF Network</a> &middot; <a href="https://www.goldmansachs.com/insights/articles/chinas-ai-providers-expected-to-invest-70-billion-dollars-in-data-centers-amid-overseas-expansion" target="_blank">Goldman Sachs: $70B</a></div>
 </div></div>
 
 <!-- S17 Infographic -->
@@ -390,7 +410,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="flow-item" style="background:#eff6ff;border-color:rgba(37,99,235,.2);color:#2563eb;min-width:130px">Data Center<div style="font-size:12px;opacity:.6;margin-top:4px">$70 tỷ đầu tư</div></div><div class="flow-arrow">&rarr;</div>
     <div class="flow-item" style="min-width:130px">Chip nội địa<div style="font-size:12px;opacity:.6;margin-top:4px">41% thị phần</div></div><div class="flow-arrow">&rarr;</div>
     <div class="flow-item" style="background:var(--gold-light);border-color:rgba(212,175,55,.35);color:var(--gold-dark);min-width:130px">Mô hình AI<div style="font-size:12px;opacity:.6;margin-top:4px">700 tr lượt tải</div></div><div class="flow-arrow">&rarr;</div>
-    <div class="flow-item" style="background:#f0fdf4;border-color:rgba(22,163,74,.2);color:#16a34a;min-width:130px">Ứng dụng<div style="font-size:12px;opacity:.6;margin-top:4px">60% nhà máy tích hợp</div></div>
+    <div class="flow-item" style="background:#f0fdf4;border-color:rgba(22,163,74,.2);color:#16a34a;min-width:130px">Ứng dụng<div style="font-size:12px;opacity:.6;margin-top:4px">47,5% nhà máy tích hợp</div></div>
   </div>
   <p style="text-align:center;font-size:17px;color:var(--text3)">Mỗi tầng đều có đầu tư quốc gia &mdash; tạo thành chuỗi giá trị khép kín mà không quốc gia nào khác sở hữu</p>
 </div></div>
@@ -405,6 +425,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <ul><li>Chính sách quốc gia từ <span class="highlight">9/2014</span> (Davos Mùa hè) &mdash; chính thức hóa <span class="highlight">6/2015</span> bởi Thủ tướng Lý Khắc Cường</li><li>Biến khởi nghiệp thành <strong>phong trào toàn dân</strong></li><li>Hệ thống "không gian sáng tạo đại chúng" &mdash; hàng nghìn vườn ươm trên toàn quốc</li><li>Kết hợp: vốn nhà nước + hạ tầng miễn phí + thị trường nội địa khổng lồ</li></ul>
     <div class="card" style="background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">Khác biệt với phương Tây</h4><p style="font-size:15px">Silicon Valley dựa vào VC tư nhân. Trung Quốc dùng <strong>bộ máy nhà nước</strong> để huy động toàn xã hội khởi nghiệp &mdash; từ chính sách, vốn, đất đai đến khách hàng đầu tiên.</p></div>
   </div>
+<div class="src">&gt; <a href="https://en.wikipedia.org/wiki/Mass_entrepreneurship_and_innovation" target="_blank">Wikipedia: Mass Entrepreneurship</a></div>
 </div></div>
 
 <!-- S19 Triangle -->
@@ -429,6 +450,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card" style="border-left:4px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Vô Tích (Wuxi)</h4><p style="font-size:15px">Thưởng <span class="highlight">5 triệu NDT</span> cho ứng dụng OpenClaw trong công nghiệp.</p></div>
     <div class="card" style="border-left:4px solid var(--red)"><h4 style="color:var(--red)">Tốc độ = Lợi thế cạnh tranh</h4><p style="font-size:15px">Khi phương Tây còn tranh luận về quy định AI, Trung Quốc đã triển khai. "Hãy chạy trước, sửa sau."</p></div>
   </div>
+<div class="src">&gt; <a href="https://fortune.com/2025/12/06/nvidia-ceo-jensen-huang-ai-race-china-data-centers-construct-us/" target="_blank">Fortune: Jensen Huang</a></div>
 </div></div>
 
 <!-- S21 OPC -->
@@ -446,6 +468,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     </div>
     <div class="card" style="background:#fff;border-color:rgba(212,175,55,.2)"><h4 style="font-size:15px;color:var(--gold-dark)">Chính sách hỗ trợ</h4><ul style="margin:8px 0"><li style="font-size:14px;padding:4px 0 4px 28px"><strong>23 thành phố</strong> ra khung hỗ trợ riêng</li><li style="font-size:14px;padding:4px 0 4px 28px"><strong>Quảng Đông:</strong> chính sách cấp tỉnh đầu tiên &mdash; 1.000 OPC đến 2028</li><li style="font-size:14px;padding:4px 0 4px 28px"><strong>Phố Đông (Thượng Hải):</strong> trợ cấp đến 300.000 NDT cho sức tính toán</li><li style="font-size:14px;padding:4px 0 4px 28px"><strong>Vũ Hán:</strong> cam kết bù lỗ nếu vỡ nợ</li><li style="font-size:14px;padding:4px 0 4px 28px">Văn phòng miễn phí, data center nhàn rỗi &rarr; vườn ươm OPC</li></ul></div>
   </div>
+<div class="src">&gt; <a href="https://en.people.cn/n3/2026/0507/c98649-20453456.html" target="_blank">People's Daily: OPC 16 Million</a></div>
 </div></div>
 
 <!-- S22 Tech War Map -->
@@ -473,6 +496,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card" style="border-left:4px solid var(--red)"><h4 style="color:var(--red)">Mỹ cấm</h4><ul><li style="font-size:15px">Cấm xuất khẩu NVIDIA A100, H100 (7/10/2022)</li><li style="font-size:15px">Mở rộng: cấm cả A800, H800 (17/10/2023)</li><li style="font-size:15px">Hạn chế ASML bán máy in thạch bản EUV</li><li style="font-size:15px">Mục tiêu: kìm hãm AI Trung Quốc</li></ul></div>
     <div class="card" style="border-left:4px solid #16a34a"><h4 style="color:#16a34a">Trung Quốc phản ứng</h4><ul><li style="font-size:15px"><strong>Tối ưu thuật toán</strong> thay vì phần cứng</li><li style="font-size:15px">DeepSeek: hiệu suất GPT-4 với chip yếu hơn</li><li style="font-size:15px">Phát triển chip riêng: Huawei Ascend, Cambricon</li><li style="font-size:15px">FP8 mixed precision, MoE &mdash; làm nhiều hơn với ít hơn</li></ul></div>
   </div>
+<div class="src">&gt; <a href="https://cset.georgetown.edu/article/bis-2023-update-explainer/" target="_blank">Georgetown CSET: Chip Export Controls</a></div>
 </div></div>
 
 <!-- S24 Huawei -->
@@ -487,6 +511,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="timeline-item"><div class="year">2025</div><div class="desc">Ascend 910C/950PR &mdash; chip AI hiệu suất cao, phục vụ huấn luyện LLM</div></div>
     <div class="timeline-item"><div class="year">2026</div><div class="desc">Hệ sinh thái Huawei Cloud + HarmonyOS + Ascend AI &mdash; tự chủ toàn diện</div></div>
   </div>
+<div class="src">&gt; <a href="https://www.federalregister.gov/documents/2019/05/21/2019-10616/addition-of-entities-to-the-entity-list" target="_blank">Federal Register: Entity List</a> &middot; <a href="https://en.wikipedia.org/wiki/Huawei_Mate_60" target="_blank">Wikipedia: Mate 60 Pro</a></div>
 </div></div>
 
 <!-- S25 DeepSeek Intro -->
@@ -499,6 +524,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <ul><li>Thành lập: <span class="highlight">7/2023</span> tại Hàng Châu</li><li>Xuất phát từ quỹ đầu tư lượng hóa <strong>High-Flyer</strong></li><li>Mục tiêu: xây dựng <span class="highlight">AGI mã nguồn mở</span></li><li>Founder: Lương Văn Phong &mdash; "người vô danh" của ngành AI</li><li>Không nhận vốn VC, tự tài trợ hoàn toàn</li><li>Triết lý: "Nghiên cứu thuần túy, mã nguồn mở, vì cộng đồng"</li></ul>
     <div class="card card-stat" style="display:flex;flex-direction:column;justify-content:center;align-items:center;border-top:3px solid var(--gold-dark)"><h3 style="color:#2563eb;font-size:28px">&#28145;&#24230;&#27714;&#32034;</h3><p style="font-size:15px;color:var(--text3)">"Tìm kiếm chiều sâu"</p><div style="margin-top:16px;font-size:14px;color:var(--text3)">Hàng Châu, Trung Quốc</div></div>
   </div>
+<div class="src">&gt; <a href="https://fortune.com/2025/01/27/deepseek-founder-liang-wenfeng-hedge-fund-manager-high-flyer-quant-trading/" target="_blank">Fortune: DeepSeek Founder</a></div>
 </div></div>
 
 <!-- S26 DeepSeek V3 -->
@@ -511,6 +537,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div><div class="card" style="margin-bottom:12px;background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">MoE &mdash; Mixture of Experts</h4><p style="font-size:14px">671 tỷ tham số nhưng chỉ kích hoạt 37 tỷ cho mỗi truy vấn. Như có 671 chuyên gia nhưng chỉ gọi 37 người phù hợp nhất.</p></div>
     <div class="card" style="background:var(--gold-light);border-color:rgba(212,175,55,.15)"><h4 style="color:var(--gold-dark)">MLA</h4><p style="font-size:14px">Nén cache KV xuống 93,3% &mdash; giảm bộ nhớ cần thiết, cho phép chạy trên phần cứng yếu hơn.</p></div></div>
   </div>
+<div class="src">&gt; <a href="https://arxiv.org/abs/2412.19437" target="_blank">arXiv: DeepSeek-V3 Technical Report</a></div>
 </div></div>
 
 <!-- S27 R1 -->
@@ -522,6 +549,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div><h3 style="font-size:20px;margin-bottom:16px">GRPO &mdash; Group Relative Policy Optimization</h3><ul><li>Không cần mô hình reward riêng biệt</li><li>So sánh nhóm câu trả lời, tự học cái nào tốt hơn</li><li>Tiết kiệm tài nguyên đáng kể so với RLHF truyền thống</li><li>Mô hình tự phát triển chuỗi suy nghĩ (Chain of Thought)</li></ul></div>
     <div class="card" style="background:var(--gold-light);border-color:rgba(212,175,55,.15)"><h4 style="color:var(--gold-dark)">"Khoảnh khắc Aha"</h4><p style="font-size:15px">Trong quá trình huấn luyện, DeepSeek-R1 bất ngờ phát triển khả năng tự kiểm tra và sửa lỗi &mdash; giống như khoảnh khắc "aha" khi con người đột nhiên hiểu ra vấn đề.</p><p style="font-size:14px;margin-top:12px;color:var(--text3)">Điều này xảy ra <strong>tự nhiên</strong>, không được lập trình sẵn.</p></div>
   </div>
+<div class="src">&gt; <a href="https://www.nature.com/articles/s41586-025-09422-z" target="_blank">Nature: DeepSeek-R1</a></div>
 </div></div>
 
 <!-- S28 V4 -->
@@ -533,6 +561,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div><div class="card" style="margin-bottom:16px;background:#eff6ff;border-color:rgba(37,99,235,.15)"><h4 style="color:#2563eb">DeepSeek-V4 (Preview 24/4/2026)</h4><p style="font-size:15px">Tối ưu cho coding &middot; Nâng cấp kiến trúc MoE &middot; Tiếp tục triết lý "làm nhiều hơn với ít hơn"</p></div><ul><li>Time Magazine: R1 = <span class="highlight">"Phát minh xuất sắc nhất 2025"</span> (10/2025)</li><li>Hiệu suất ngang GPT-4/Claude</li><li>Chi phí thấp hơn <strong>10-20 lần</strong></li><li>Mã nguồn mở hoàn toàn</li></ul></div>
     <div class="card card-stat" style="display:flex;flex-direction:column;justify-content:center"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Chi phí huấn luyện so sánh</div><div style="display:flex;align-items:flex-end;gap:16px;justify-content:center;margin:16px 0"><div style="text-align:center"><div style="width:50px;height:200px;background:var(--red-light);border:1px solid rgba(194,38,32,.2);border-radius:4px 4px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:12px;font-weight:700;color:var(--red)">$100M+</div><div style="font-size:12px;margin-top:4px;color:var(--text3)">GPT-4</div></div><div style="text-align:center"><div style="width:50px;height:20px;background:var(--gold-light);border:1px solid rgba(212,175,55,.2);border-radius:4px 4px 0 0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold-dark)">$5.6M</div><div style="font-size:12px;margin-top:4px;color:var(--text3)">DeepSeek-V3</div></div></div><div style="font-size:14px;text-align:center;color:var(--text3);margin-top:8px">Rẻ hơn ~18 lần</div></div>
   </div>
+<div class="src">&gt; <a href="https://www.cnbc.com/2026/04/24/deepseek-v4-llm-preview-open-source-ai-competition-china.html" target="_blank">CNBC: DeepSeek-V4 Preview</a></div>
 </div></div>
 
 <!-- S29 Two Loops -->
@@ -574,6 +603,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card" style="text-align:center;border-top:3px solid var(--gold-dark)"><h4 style="color:var(--gold-dark)">Kinh tế</h4><p style="font-size:14px">Tạo hệ sinh thái phụ thuộc vào mô hình TQ; bán cloud, API, dịch vụ giá trị gia tăng</p></div>
     <div class="card" style="text-align:center;border-top:3px solid #16a34a"><h4 style="color:#16a34a">Công nghệ</h4><p style="font-size:14px">Cộng đồng mã nguồn mở giúp cải tiến mô hình nhanh hơn; 100.000+ mô hình phái sinh</p></div>
   </div>
+<div class="src">&gt; <a href="https://english.www.gov.cn/news/202506/25/content_WS685b6b9bc6d0868f4e8f39e8.html" target="_blank">Gov.cn: Lý Cường tại Summer Davos 2025</a></div>
 </div></div>
 
 <!-- S32 Qwen #1 -->
@@ -587,6 +617,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card card-stat" style="border-top:3px solid #16a34a"><div class="stat" style="font-size:44px;color:#16a34a">#1</div><div class="stat-label">Vượt Meta Llama (10/2025)</div></div>
   </div>
   <p style="margin-top:20px;font-size:18px">Alibaba đã biến Qwen thành <span class="highlight">"Android của AI"</span> &mdash; nền tảng mở mà mọi người đều có thể xây dựng trên đó.</p>
+<div class="src">&gt; <a href="https://www.scmp.com/tech/big-tech/article/3339568" target="_blank">SCMP: Qwen surpasses Meta Llama</a></div>
 </div></div>
 
 <!-- S33 Qwen Panic -->
@@ -598,6 +629,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div><h3 style="font-size:18px;color:var(--gold);margin-bottom:12px">Tại sao gây sốc?</h3><ul><li style="font-size:16px">Alibaba phát hành liên tục mô hình hiệu suất cao &mdash; <span style="color:var(--gold);font-weight:700">miễn phí hoàn toàn</span></li><li style="font-size:16px">Đe dọa trực tiếp mô hình kinh doanh "tính phí cao" của OpenAI, Anthropic, Google</li><li style="font-size:16px">Ứng dụng Qwen cung cấp trợ lý AI đa năng miễn phí</li><li style="font-size:16px">Hiệu suất gần ngang frontier mà <strong>không cần phần cứng mạnh nhất</strong></li></ul></div>
     <div><div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);margin-bottom:12px"><h4 style="color:var(--gold)">Khủng hoảng lãnh đạo</h4><p style="font-size:15px;color:rgba(255,255,255,.85)"><strong>3 lãnh đạo cấp cao</strong> rời Qwen trong 10 tuần đầu 2026: Hui Binyuan (1/2026, sang Meta), Junyang Lin (3/3/2026), Yu Bowen.</p></div><div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><h4 style="color:var(--gold)">Hệ quả cho phương Tây</h4><p style="font-size:15px;color:rgba(255,255,255,.85)">Nếu AI tốt nhất là miễn phí, ai sẽ trả $200/tháng cho ChatGPT Pro? Mô hình kinh doanh AI phương Tây đang bị đe dọa từ gốc rễ.</p></div></div>
   </div>
+<div class="src">&gt; <a href="https://techcrunch.com/2026/03/03/alibabas-qwen-tech-lead-steps-down-after-major-ai-push/" target="_blank">TechCrunch: Qwen leadership exodus</a></div>
 </div></div>
 
 <!-- S34 Global Share -->
@@ -609,6 +641,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card" style="text-align:center;background:var(--red-light);border-color:rgba(194,38,32,.15)"><div style="font-size:14px;color:var(--text3);margin-bottom:8px">Thị phần mô hình AI mở toàn cầu (MIT & Hugging Face)</div><div style="display:flex;justify-content:center;gap:32px;margin:12px 0"><div><div class="stat" style="font-size:40px;color:var(--red)">17,1%</div><div style="font-size:13px;color:var(--text3)">Trung Quốc</div></div><div style="font-family:Oswald;font-size:24px;color:var(--gold-dark);padding-top:12px">vs</div><div><div class="stat" style="font-size:40px;color:#2563eb">15,86%</div><div style="font-size:13px;color:var(--text3)">Mỹ</div></div></div><div style="font-size:14px;color:#16a34a;font-weight:600;margin-top:8px">Lần đầu tiên Trung Quốc vượt Mỹ</div></div>
     <div><h3 style="font-size:18px;margin-bottom:12px">Global South đón nhận</h3><ul><li style="font-size:16px"><span class="highlight-green">Singapore:</span> AI Singapore chọn Qwen làm nền tảng</li><li style="font-size:16px"><span class="highlight-green">Malaysia:</span> Hệ sinh thái AI quốc gia chạy trên DeepSeek</li><li style="font-size:16px">Mã nguồn mở = con đường đến <strong>chủ quyền AI</strong></li><li style="font-size:16px">Trung Quốc đang trở thành "nhà cung cấp AI mặc định" cho phần lớn thế giới</li></ul></div>
   </div>
+<div class="src">&gt; <a href="https://www.technologyreview.com/2026/04/21/1135658/" target="_blank">MIT Tech Review: China's open-source AI share</a></div>
 </div></div>
 
 <!-- S35 GAI vs AGI -->
@@ -632,6 +665,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <ul><li>Alibaba Cloud, Baidu Cloud, Tencent Cloud &mdash; cung cấp mô hình qua API</li><li><span class="highlight">Kimi K2.5</span> rẻ hơn GPT-5.2 gấp <strong>4 lần</strong></li><li>"Cuộc đua xuống đáy" về giá &mdash; nhưng tạo hệ sinh thái khổng lồ</li><li>Chiến lược: lỗ ngắn hạn &rarr; khóa khách hàng dài hạn</li></ul>
     <div class="card" style="background:var(--red-light);border-color:rgba(194,38,32,.15)"><h4 style="color:var(--red)">Giống cuộc chiến cloud computing 2010s</h4><p style="font-size:15px">AWS, Azure, GCP đã giảm giá liên tục để chiếm thị phần cloud. Trung Quốc đang áp dụng cùng chiến thuật cho AI &mdash; và lần này, họ có mã nguồn mở như vũ khí bổ sung.</p></div>
   </div>
+<div class="src">&gt; <a href="https://github.com/MoonshotAI/Kimi-K2.5" target="_blank">GitHub: Kimi K2.5</a></div>
 </div></div>
 
 <!-- S37 OpenClaw Intro -->
@@ -644,6 +678,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <ul><li><span class="highlight">AI Agent mã nguồn mở</span> ra mắt 24/11/2025 (ban đầu tên "Clawdbot")</li><li>Đột phá "khả năng thực thi" &mdash; trực tiếp thao tác máy tính</li><li>Quản lý email, xây dựng website, tự động hóa quy trình</li><li>Biểu tượng: <strong>Tôm hùm đỏ</strong></li><li>Mở hoàn toàn &mdash; ai cũng có thể cài đặt, tùy chỉnh, đóng góp</li></ul>
     <div class="card card-stat" style="display:flex;flex-direction:column;justify-content:center;text-align:center;border-top:3px solid var(--red)"><div style="font-size:72px">&#129438;</div><h3 style="color:var(--red);font-size:24px">OpenClaw</h3><p style="font-size:15px;color:var(--text3);margin-top:8px">AI Agent mã nguồn mở phổ biến nhất thế giới</p></div>
   </div>
+<div class="src">&gt; <a href="https://github.com/openclaw-ai/openclaw" target="_blank">GitHub: OpenClaw</a></div>
 </div></div>
 
 <!-- S38 OpenClaw Movement -->
@@ -660,6 +695,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card"><h4 style="color:var(--red)">Tại sao "nuôi tôm hùm"?</h4><p style="font-size:15px">Người dùng Trung Quốc gọi việc cài đặt, huấn luyện và tùy chỉnh OpenClaw là "nuôi tôm hùm". Phong trào lan rộng từ kỹ sư đến nhân viên văn phòng, sinh viên.</p></div>
     <div class="card"><h4 style="color:var(--red)">Nhanh hơn mọi kỷ lục</h4><p style="font-size:15px">Phát triển nhanh hơn Linux, React, và mọi dự án mã nguồn mở trước đó. Chứng minh sức mạnh cộng đồng AI Trung Quốc.</p></div>
   </div>
+<div class="src">&gt; <a href="https://github.com/openclaw-ai/openclaw" target="_blank">GitHub: OpenClaw Community</a></div>
 </div></div>
 
 <!-- S39 OpenClaw Real World -->
@@ -672,6 +708,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card" style="border-left:4px solid #2563eb"><h4 style="color:#2563eb">Robot từ không gian</h4><p style="font-size:15px">ĐH Giao thông Thượng Hải + GuoXing Aerospace: thí nghiệm điều khiển robot hình người từ quỹ đạo qua OpenClaw.</p></div></div>
     <div class="card"><h4 style="color:var(--red)">Hai mặt của đồng xu</h4><p style="font-size:15px;margin-bottom:12px">Chính phủ vừa thúc đẩy vừa kiểm soát:</p><ul><li style="font-size:14px"><span style="color:#16a34a">&#10003;</span> Trợ cấp sử dụng trong công nghiệp</li><li style="font-size:14px"><span style="color:#16a34a">&#10003;</span> Khuyến khích tích hợp vào nhà máy</li><li style="font-size:14px"><span style="color:var(--red)">&#9888;</span> Giám sát chặt rủi ro an ninh</li><li style="font-size:14px"><span style="color:var(--red)">&#9888;</span> Yêu cầu đánh giá bảo mật trước triển khai</li></ul></div>
   </div>
+<div class="src">&gt; <a href="https://www.scmp.com/tech/policy/article/3345986" target="_blank">SCMP: Wuxi trợ cấp OpenClaw</a></div>
 </div></div>
 
 <!-- S40 Cosmotechnics -->
@@ -725,10 +762,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <tr><td>Tỷ lệ đầu tư</td><td colspan="2" style="text-align:center;color:var(--gold-dark)"><strong>23 : 1</strong></td></tr>
     <tr><td>Khoảng cách hiệu suất mô hình</td><td colspan="2" style="text-align:center">17,5&ndash;31,6 điểm (2023) &rarr; <strong style="color:#16a34a">chỉ còn 2,7 điểm</strong> (2026)</td></tr>
     <tr><td>Thị phần mô hình mở</td><td>15,86%</td><td><strong style="color:#16a34a">17,1%</strong> (vượt Mỹ)</td></tr>
-    <tr><td>Nhà máy tích hợp AI</td><td>~35%</td><td><strong style="color:#16a34a">60%+</strong></td></tr>
+    <tr><td>Nhà máy tích hợp AI</td><td>~35%</td><td><strong style="color:#16a34a">47,5%</strong></td></tr>
     <tr><td>Chiến lược chủ đạo</td><td>AGI + phần cứng</td><td><strong>GAI + mã nguồn mở</strong></td></tr>
     <tr><td>Mô hình kinh doanh</td><td>Độc quyền, tính phí</td><td><strong>Mở, MaaS</strong></td></tr>
   </table>
+<div class="src">&gt; <a href="https://fortune.com/2026/04/16/stanford-study-how-has-china-gained-on-us-ai-war/" target="_blank">Fortune: Stanford AI Index 2026</a></div>
 </div></div>
 
 <!-- S44 Paradox -->
@@ -741,6 +779,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#fff;font-family:'In
     <div class="card card-stat" style="background:#fff"><div style="font-size:16px;color:var(--text3);margin-bottom:8px">Khoảng cách còn lại</div><div class="stat" style="font-size:72px;color:#16a34a">2,7%</div></div>
   </div>
   <p style="margin-top:24px;max-width:700px;font-size:18px;line-height:1.6"><span class="highlight">Tối ưu thuật toán</span> thay vì ném tiền vào phần cứng &middot; <span class="highlight-green">Mã nguồn mở</span> tạo đòn bẩy cộng đồng &middot; <span class="highlight">Tốc độ triển khai</span> vượt trội &middot; <span class="highlight-blue">Hạ tầng năng lượng</span> mạnh mẽ</p>
+<div class="src">&gt; <a href="https://fortune.com/2026/04/16/stanford-study-how-has-china-gained-on-us-ai-war/" target="_blank">Fortune: Stanford AI Index 2026</a></div>
 </div></div>
 
 <!-- S45 Five Lessons -->
